@@ -147,6 +147,12 @@
     'case-staff-dashboard.html': ['pareto','parkinson','selective','workingmemory',null,null,'choiceoverload'],
     'case-billora-ai.html': ['flow','cognitivebias','paradox','proximity',null,null,'similarity']
   };
+  // Case study cards and pages show the business goal in the mascot chat instead of a UX law.
+  const GOALS = {
+    'case-tractor-connect.html': 'Help farmers fix faults on their own and get parts orders done in the app, not lost on a dealer phone call.',
+    'case-staff-dashboard.html': 'Stop re-keying wholesale orders by hand and catch costly shipping errors before a label prints.',
+    'case-billora-ai.html': 'Replace four billing tools with one flow, for faster month-ends and fewer invoice errors.'
+  };
   const page = location.pathname.split('/').pop() || 'index.html';
   const plan = PLANS[page];
   if (!plan) return;
@@ -180,8 +186,9 @@
       card.style.backgroundSize = `${LAWS[key][0]}px ${LAWS[key][0]}px`;
       card.style.backgroundRepeat = 'repeat';
       const host = card.closest('.speaker-card') || card;
-      host.dataset.lawName = NOTES[law][0];
-      host.dataset.lawDescription = descriptions[law];
+      const goal = GOALS[home ? host.querySelector('.speaker-card__link')?.getAttribute('href') : page];
+      host.dataset.lawName = goal ? 'Business goal' : NOTES[law][0];
+      host.dataset.lawDescription = goal || descriptions[law];
       host.dataset.lawColor = getComputedStyle(card).backgroundColor;
       const update = () => {card.style.backgroundImage = !motion.matches && host.matches(':hover, :focus-within') ? animated : normal;};
       ['pointerenter','pointerleave','focusin','focusout'].forEach(event=>host.addEventListener(event,update));
