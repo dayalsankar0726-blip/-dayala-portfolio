@@ -1263,7 +1263,7 @@ const speakers = [
 // Case studies that have an inner page
 const CASE_PAGES = { tractor: 'case-tractor-connect.html', bakery: 'case-staff-dashboard.html', billora: 'case-billora-ai.html' };
 const pointer = '<svg class="speakers-card__cursor-pointer" viewBox="0 0 22 23" aria-hidden="true"><path d="M2 2l17 8.5-7.5 2.2L8.6 21z" fill="#E8836B" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg>';
-$('#speakersRow').insertAdjacentHTML('beforeend', speakers.map(([cat, name, bio, src, pos, cover], i) => `
+$('#speakersRow').insertAdjacentHTML('beforeend', '<div class="speakers__stack">' + speakers.map(([cat, name, bio, src, pos, cover], i) => `
   <div class="speakers__col is--${i + 2}-col">
     <article class="speaker-card" data-sticky-cursor>
       ${CASE_PAGES[cover] ? `<a class="speaker-card__link" href="${CASE_PAGES[cover]}" aria-label="Read the ${name} case study"></a>` : ''}
@@ -1275,7 +1275,7 @@ $('#speakersRow').insertAdjacentHTML('beforeend', speakers.map(([cat, name, bio,
       </div>
       <div class="speaker-card__bio"><p>${bio}</p></div>
     </article>
-  </div>`).join(''));
+  </div>`).join('') + '</div>');
 
 // Career timeline: most recent experience first
 const careerSteps = [
@@ -2007,8 +2007,29 @@ if ('IntersectionObserver' in window) {
  #speakers .speaker-card__image{aspect-ratio:1.05}
  #speakers .speaker-card__bio{padding:1em;font-size:.9em}
 }
-@media(min-width:768px) and (max-width:991px){#speakers .speakers__row{padding:4em 0 5em;gap:2.5em}#speakers .speakers__col{width:calc(50% - 1.25em);transform:none}}
+@media(min-width:768px) and (max-width:991px){#speakers .speakers__row{padding:4em 0 5em;gap:2.5em}}
 @media(max-width:767px){#speakers .speakers__row{padding:3em 0 4em;gap:2.5em}}
+
+/* Wide case study cards that stack and stick to the top while the section scrolls. */
+#speakers .speakers__stack{display:flex;flex-direction:column;gap:3em;width:100%}
+#speakers .speakers__stack .speakers__col{width:100%;transform:none;position:sticky;top:calc(var(--nav-h) + 1.5em)}
+#speakers .speakers__stack .speakers__col:nth-child(2){top:calc(var(--nav-h) + 2.75em)}
+#speakers .speakers__stack .speakers__col:nth-child(3){top:calc(var(--nav-h) + 4em)}
+#speakers .speakers__stack .speakers__col:hover{z-index:auto}
+@media(min-width:768px){
+ #speakers .speakers__stack .speaker-card__image{aspect-ratio:16/10}
+ #speakers .speakers__stack .pfan{width:52%}
+ #speakers .speakers__stack .dfan{width:66%}
+}
+@media(min-width:992px){
+ #speakers .speakers__row{grid-template-columns:minmax(0,.7fr) minmax(0,1.7fr);gap:3em}
+ #speakers .speakers__col.is--1-col{grid-row:1}
+ #speakers .speakers__stack{gap:4em}
+}
+@media(max-width:991px){
+ #speakers .speakers__row{display:flex;flex-direction:column}
+ #speakers .speakers__col.is--1-col{width:100%;transform:none}
+}
 
 /* Consistent, larger orbit images across both introduction sections. */
 @media(min-width:992px){
