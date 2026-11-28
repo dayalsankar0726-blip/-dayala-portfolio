@@ -2018,6 +2018,8 @@ if ('IntersectionObserver' in window) {
 #speakers .speakers__stack .speakers__col:hover{z-index:auto}
 @media(min-width:768px){
  #speakers .speakers__stack .speaker-card__image{aspect-ratio:16/10}
+ /* Keep each whole card, description included, inside the screen while it is stuck. */
+ #speakers .speakers__stack .speakers__col{max-width:calc((100svh - var(--nav-h) - 16em) * 1.6);margin-inline:auto}
  #speakers .speakers__stack .pfan{width:52%}
  #speakers .speakers__stack .dfan{width:66%}
 }
