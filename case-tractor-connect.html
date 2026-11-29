@@ -462,6 +462,28 @@ img{display:block;max-width:100%}
 .nav-logo .ds-logo{display:block;width:auto;height:2.7rem;max-height:calc(var(--nav-h) - .6rem);object-fit:contain}
 </style>
 <style>@media(max-width:767px){.nav-bar__inner > .btn{display:inline-flex}}</style>
+<style>
+/* STAR strip + hire CTA */
+.cs-star{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;max-width:80em;margin:1.5em auto 0}
+.cs-star__item{padding:1.25em 1.5em}
+.cs-star__l{display:inline-block;font-weight:700;font-size:.875em;padding:.2em .75em;border:var(--line);border-radius:10em;background:var(--yellow);margin-bottom:.6em}
+.cs-star__item p{margin:0;line-height:1.45}
+.next__hire{font-weight:700;margin-top:1.5em}
+@media (max-width:991px){.cs-star{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.cs-star{grid-template-columns:1fr}}
+</style>
+<style>
+.subj__toggle{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5em}
+.subj__toggle::-webkit-details-marker{display:none}
+.subj__toggle::after{content:"+";font-weight:700;font-size:1.2em;line-height:1}
+.subj[open] .subj__toggle::after{content:"\2212"}
+.subj__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25em;margin-top:2em}
+.subj__card{padding:1.5em 1.75em}
+.subj__pill{display:inline-flex;gap:.4em;align-items:center;font-weight:700;font-size:.875em;padding:.2em .8em;border:var(--line);border-radius:10em;background:var(--blue);margin-bottom:.75em}
+.subj__card h3{font-size:1.25em;margin:0 0 .4em}
+.subj__card p{margin:0;line-height:1.55}
+@media (max-width:767px){.subj__grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -496,6 +518,7 @@ img{display:block;max-width:100%}
         <div class="hero-fan" id="heroFan"></div>
       </div>
       <dl class="cs-meta" id="heroMeta" data-reveal></dl>
+      <div class="cs-star" id="heroStar" data-reveal aria-label="Project in brief"></div>
     </div>
   </section>
 
@@ -649,6 +672,22 @@ img{display:block;max-width:100%}
     </div>
   </section>
 
+
+  <!-- 11. 8 SUBJECTS -->
+  <section class="cs-section" id="subjects" style="padding-top:0">
+    <div class="container">
+      <div class="cs-head" data-reveal>
+        <span class="cs-label"><span class="cs-label__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="a" x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect class="a" x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect class="a" x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect class="a" x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span>8 subjects</span>
+        <h2 class="h2">The whole project, <span class="h2__boxed">eight ways.</span></h2>
+        <p style="margin-top:1.25em;font-size:1.15em">The same project seen through eight lenses, from where it started to what it looks like.</p>
+      </div>
+      <details class="subj" data-reveal>
+        <summary class="btn subj__toggle">Show all eight</summary>
+        <div class="subj__grid"><article class="card subj__card"><span class="subj__pill">01 History</span><h3>Where it started</h3><p>Tractor Connect 2.0 was a 2025 redesign of an existing connected-tractor app, delivered in about 12 weeks. The first version already had the machine data, but it showed engine-hour maths and fault codes and went silent when the signal dropped. The brief was to make the app as capable as the machine it speaks for.</p></article><article class="card subj__card"><span class="subj__pill">02 Geography</span><h3>Who and where</h3><p>The app is used on iOS and Android across the US, Canada and South Korea. Three groups rely on the same machine data: tractor owners, fleet managers and dealer technicians, all connected through the dealer network. Use happens in rural fields with weak signal, gloved hands and bright sunlight, and the average US farmer is 58 (USDA, 2022).</p></article><article class="card subj__card"><span class="subj__pill">03 Physics</span><h3>The forces in the problem</h3><p>The old app showed raw numbers and fault codes and left people to work out the meaning. Owners could not tell if a part would fit, so they added it to the cart and then called the dealer, and five features all showed the same generic error when the TCU was not active. With no signal in the field the app looked broken, so the easiest path was always to stop and call the dealer.</p></article><article class="card subj__card"><span class="subj__pill">04 Chemistry</span><h3>People and collaboration</h3><p>Working with an independent US-based UX research consultant, I ran 6 research methods: user interviews, contextual inquiry, app-store review analysis, secondary research, support-ticket analysis and a heuristic evaluation. Together they produced 7 findings and three personas: an owner, a fleet manager and a dealer technician. I turned each finding into a design rule, so every screen could be traced back to something real users said or did.</p></article><article class="card subj__card"><span class="subj__pill">05 Mathematics</span><h3>What was measured</h3><p>We agreed success targets with stakeholders before testing, then ran 9 remote moderated usability sessions with 5 owners, 2 fleet managers and 2 technicians. Every target was met: 88% task completion (target above 85%), 74 seconds from fault to action (target under 90s), 78% of parts ordered without a dealer call (target above 70%) and a SUS score of 81 (target above 75). These are usability results on the prototype; field analytics are the next step.</p></article><article class="card subj__card"><span class="subj__pill">06 Biology</span><h3>Human needs and accessibility</h3><p>The average US farmer is 58, and only 13% of older farmers say they are confident with digital tools (Purdue University). An unreadable alert in the middle of a working day created real worry. Each fault now explains what is happening in plain language, how urgent it is and what to do next, so people know how worried to be. Severity-first ordering, a calm tone, a part-fit check and an offline mode were all designed for real field conditions.</p></article><article class="card subj__card"><span class="subj__pill">07 English</span><h3>The story in one line</h3><p>&quot;Turn machine language into human language.&quot; The app was never missing features; it was speaking the wrong language. Farmers also think in seasons and jobs, not engine hours, so maintenance was reorganised around the farming year.</p></article><article class="card subj__card"><span class="subj__pill">08 Arts &amp; Design</span><h3>Visual evidence</h3><p>The research board, affinity map and three personas (Robert, Sarah and Carlos) show where the insights came from. Current and future journey maps, task flows and the sitemap show how a warning light became a confident decision. The component library, 27 screens across 10 chapters and the prototype walkthrough video show the finished design.</p></article></div>
+      </details>
+    </div>
+  </section>
+
   <!-- NEXT -->
   <section class="next">
     <div class="container">
@@ -660,6 +699,11 @@ img{display:block;max-width:100%}
           <a href="case-staff-dashboard.html" class="btn is--light">Bakery Orders</a>
           <a href="case-billora-ai.html" class="btn is--light">Billora AI</a>
           <a href="index.html#speakers" class="btn">All case studies</a>
+        </div>
+        <p class="next__hire" style="position:relative">Hiring a product designer for complex workflows? I'd love to talk.</p>
+        <div class="next__btns" style="position:relative">
+          <a href="mailto:dayalasankaran@gmail.com?subject=Portfolio%20walkthrough" class="btn">Email me</a>
+          <a href="assets/Dayala-Sankaran-Resume.pdf?v=3" target="_blank" rel="noopener" class="btn is--light">View resume</a>
         </div>
       </div>
     </div>
@@ -694,6 +738,12 @@ const study = {
     summary: "A redesign of a connected-tractor companion app for farmers who work with their hands, not their phones, built around how farmers really think and work, not how engineers assume they do.",
     tags: ['iOS · Android', 'Lead UX/UI Designer', 'UX Research', 'Design System', '~12 Weeks'],
     meta: [['Role', 'Lead UX/UI Designer'], ['Team', 'Me + a UX research consultant'], ['Client', 'Connected-tractor OEM'], ['Platform', 'iOS · Android'], ['Markets', 'US · Canada · South Korea'], ['Process', 'Empathize → Define → Ideate → Prototype → Test']],
+    star: [
+      ['Situation', 'Farmers saw raw fault codes, could not judge severity, and called the dealer to check parts.'],
+      ['Task', 'As lead designer over 12 weeks, turn machine data into decisions for 3 user types in 3 markets.'],
+      ['Action', '6 research methods, 7 findings. Severity-first faults, seasonal maintenance, part-fit badge, offline mode.'],
+      ['Result', '9 moderated sessions: 88% task completion, 74s fault to action, SUS 81. Every target met.'],
+    ],
   },
   reality: {
     title: 'It starts in a field, with a light <span class="h2__boxed is--orange">nobody can read.</span>',
@@ -811,6 +861,7 @@ set('#heroFan', `<div class="hero-fan__l"><div>${iphone('07-health-monitoring', 
   <div class="hero-fan__c">${iphone('04-home-dashboard', "Tractor Connect home dashboard with the owner's tractor and main destinations", 1)}</div>
   <div class="hero-fan__r"><div>${iphone('21-ask-tractor', 'Ask Tractor AI assistant conversation', 1)}</div></div>`);
 set('#heroMeta', h.hero.meta.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join(''));
+set('#heroStar', h.hero.star.map(([l, v], i) => `<div class="card cs-star__item" style="--i:${i}"><span class="cs-star__l">${l}</span><p>${v}</p></div>`).join(''));
 
 set('#realityTitle', h.reality.title);
 set('#realityBody', h.reality.body);

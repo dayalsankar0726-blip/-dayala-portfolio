@@ -548,6 +548,28 @@ img{display:block;max-width:100%}
 .nav-logo .ds-logo{display:block;width:auto;height:2.7rem;max-height:calc(var(--nav-h) - .6rem);object-fit:contain}
 </style>
 <style>@media(max-width:767px){.nav-bar__inner > .btn{display:inline-flex}}</style>
+<style>
+/* STAR strip + hire CTA */
+.cs-star{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;max-width:80em;margin:1.5em auto 0}
+.cs-star__item{padding:1.25em 1.5em}
+.cs-star__l{display:inline-block;font-weight:700;font-size:.875em;padding:.2em .75em;border:var(--line);border-radius:10em;background:var(--yellow);margin-bottom:.6em}
+.cs-star__item p{margin:0;line-height:1.45}
+.next__hire{font-weight:700;margin-top:1.5em}
+@media (max-width:991px){.cs-star{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.cs-star{grid-template-columns:1fr}}
+</style>
+<style>
+.subj__toggle{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5em}
+.subj__toggle::-webkit-details-marker{display:none}
+.subj__toggle::after{content:"+";font-weight:700;font-size:1.2em;line-height:1}
+.subj[open] .subj__toggle::after{content:"\2212"}
+.subj__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25em;margin-top:2em}
+.subj__card{padding:1.5em 1.75em}
+.subj__pill{display:inline-flex;gap:.4em;align-items:center;font-weight:700;font-size:.875em;padding:.2em .8em;border:var(--line);border-radius:10em;background:var(--blue);margin-bottom:.75em}
+.subj__card h3{font-size:1.25em;margin:0 0 .4em}
+.subj__card p{margin:0;line-height:1.55}
+@media (max-width:767px){.subj__grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -582,6 +604,7 @@ img{display:block;max-width:100%}
         <div class="hero-win" id="heroWin"></div>
       </div>
       <dl class="cs-meta" id="heroMeta" data-reveal></dl>
+      <div class="cs-star" id="heroStar" data-reveal aria-label="Project in brief"></div>
     </div>
   </section>
 
@@ -753,6 +776,22 @@ img{display:block;max-width:100%}
     </div>
   </section>
 
+
+  <!-- 11. 8 SUBJECTS -->
+  <section class="cs-section" id="subjects" style="padding-top:0">
+    <div class="container">
+      <div class="cs-head" data-reveal>
+        <span class="cs-label"><span class="cs-label__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="a" x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect class="a" x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect class="a" x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect class="a" x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span>8 subjects</span>
+        <h2 class="h2">The whole project, <span class="h2__boxed">eight ways.</span></h2>
+        <p style="margin-top:1.25em;font-size:1.15em">The same project seen through eight lenses, from where it started to what it looks like.</p>
+      </div>
+      <details class="subj" data-reveal>
+        <summary class="btn subj__toggle">Show all eight</summary>
+        <div class="subj__grid"><article class="card subj__card"><span class="subj__pill">01 History</span><h3>Where it started</h3><p>Billora AI began in 2026 as a product requirements document from stakeholders at a global IT services firm. Over about 3 months it moved from that document to research, current and future flowcharts, 11 designed screens, a design system and a vibe-coded front end. The project is now in its final round of UAT on real invoices, and it is still evolving, with lump-sum reconciliation as the next chapter.</p></article><article class="card subj__card"><span class="subj__pill">02 Geography</span><h3>Who and where</h3><p>The work lives inside HR and finance teams who carry each invoice from consultant hours to a reconciled bank payment. Six roles touch that journey (super admin, finance admin, HR admin, delivery manager, consultant and auditor), and before Billora the work was spread across email threads, accounting software, Word templates and the bank portal. Tax runs under Indian GST rules, so every invoice has a compliance step as well as a business one.</p></article><article class="card subj__card"><span class="subj__pill">03 Physics</span><h3>The forces in the problem</h3><p>The core friction was not any single screen but the six handoffs between four tools. Each handoff was a place where numbers were re-typed, approvals waited in someone&#x27;s inbox and tax was checked by hand. On top of that sat a trust problem: finance teams need to stand behind every number, so any AI help had to be easy to verify, not a black box.</p></article><article class="card subj__card"><span class="subj__pill">04 Chemistry</span><h3>People and collaboration</h3><p>I started from the PRD and turned every open point into a question list, then sat with the HR and finance teams until each question had an answer, and watched them run a real billing cycle. I worked alongside a product owner, developers and QA. I mapped today&#x27;s process and the future process as two flowcharts and shared them back with both teams. That shared picture produced 5 findings, including one from a finance leader in a demo review: some clients pay many invoices in one lump sum.</p></article><article class="card subj__card"><span class="subj__pill">05 Mathematics</span><h3>What was measured</h3><p>Final UAT on real invoices showed about 60% faster invoice prep, about 90% fewer calculation errors, sign-off within 48 hours and about 80% of bank lines matched automatically. These figures are approximate, and the sample size was not recorded. They show the flow works on real invoices, but they are not production analytics, and I present them that way.</p></article><article class="card subj__card"><span class="subj__pill">06 Biology</span><h3>Human needs and accessibility</h3><p>Month-end is stressful for finance teams, and the biggest fear is a wrong number going out to a client. So the AI suggests GST treatment and checks GSTIN and HSN/SAC codes, finance can override any suggestion, and every override is logged. A 5-step wizard asks only for what is needed at each step, reducing load compared with one long form, and approvals carry a visible SLA clock so nobody has to chase.</p></article><article class="card subj__card"><span class="subj__pill">07 English</span><h3>The story in one line</h3><p>&quot;The invoice was never the hard part.&quot; Everyone pointed at the invoice screen at the start, but the real work was in the handoffs around it. That line shaped the whole project: fix the journey, not just the form.</p></article><article class="card subj__card"><span class="subj__pill">08 Arts &amp; Design</span><h3>Visual evidence</h3><p>The case study shows the current-state flowchart next to the future-state flowchart, so the change is visible at a glance. The role map and invoice lifecycle diagrams show the research behind it, and the design system sheets show the components the screens were built from. The 11 screens and the lump-sum concept close the story with what exists today and what comes next.</p></article></div>
+      </details>
+    </div>
+  </section>
+
   <!-- NEXT -->
   <section class="next">
     <div class="container">
@@ -764,6 +803,11 @@ img{display:block;max-width:100%}
           <a href="case-tractor-connect.html" class="btn is--light">Tractor Connect 2.0</a>
           <a href="case-staff-dashboard.html" class="btn is--light">Bakery Orders</a>
           <a href="index.html#speakers" class="btn" style="background:var(--yellow)">All case studies</a>
+        </div>
+        <p class="next__hire" style="position:relative">Hiring a product designer for complex workflows? I'd love to talk.</p>
+        <div class="next__btns" style="position:relative">
+          <a href="mailto:dayalasankaran@gmail.com?subject=Portfolio%20walkthrough" class="btn">Email me</a>
+          <a href="assets/Dayala-Sankaran-Resume.pdf?v=3" target="_blank" rel="noopener" class="btn is--light">View resume</a>
         </div>
       </div>
     </div>
@@ -811,6 +855,12 @@ const study = {
     summary: 'Billora AI replaces a patchwork of accounting software, Word invoices and email approvals for a global IT services firm: one platform that takes consultant hours all the way to a reconciled bank payment.',
     tags: ['Enterprise Web App', 'UX Research', 'UX / UI Design', 'Vibe Coding', '~3 Months'],
     meta: [['Role', 'Requirements research, UX/UI design, vibe-coded front end'], ['Team', 'Me, a product owner, developers and QA'], ['Client', 'Internal · global IT services firm'], ['Platform', 'Desktop web app · Phase 1'], ['Users', '6 roles · admin, finance, HR, delivery, consultants, audit'], ['Status', 'In UAT · testing with real invoices']],
+    star: [
+      ['Situation', 'Billing ran across email, Word templates, accounting software and the bank portal.'],
+      ['Task', 'Research, design and vibe-code one platform for 6 roles, from hours to reconciled payment.'],
+      ['Action', 'Mapped current and future flows with HR and finance. 5-step invoice wizard, SLA approvals, GST finance can override.'],
+      ['Result', 'Final UAT on real invoices: about 60% faster prep, about 90% fewer calculation errors, sign-off within 48h.'],
+    ],
   },
   reality: {
     body: 'Consultant hours, manager approvals, invoice maths, GST, sign-off, delivery and payment follow-up were spread across email threads, accounting software, Word templates and the bank portal. Each handoff was a place for work to stall or for a number to be keyed in wrong.',
@@ -941,6 +991,7 @@ set('#heroWin', `<div class="hero-win__l"><div>${browser('invoice-wizard', 1)}</
   <div class="hero-win__c">${browser('dashboard', 1)}</div>
   <div class="hero-win__r"><div>${browser('reconciliation', 1)}</div></div>`);
 set('#heroMeta', h.hero.meta.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join(''));
+set('#heroStar', h.hero.star.map(([l, v], i) => `<div class="card cs-star__item" style="--i:${i}"><span class="cs-star__l">${l}</span><p>${v}</p></div>`).join(''));
 
 set('#realityBody', h.reality.body);
 set('#beats', h.reality.beats.map(([t, p], i) => `<article class="card beat" data-reveal style="--i:${i}"><span class="beat__n">${i + 1}</span><h3>${t}</h3><p>${p}</p></article>`).join(''));

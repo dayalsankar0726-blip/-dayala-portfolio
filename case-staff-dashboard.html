@@ -522,6 +522,28 @@ img{display:block;max-width:100%}
 .nav-logo .ds-logo{display:block;width:auto;height:2.7rem;max-height:calc(var(--nav-h) - .6rem);object-fit:contain}
 </style>
 <style>@media(max-width:767px){.nav-bar__inner > .btn{display:inline-flex}}</style>
+<style>
+/* STAR strip + hire CTA */
+.cs-star{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;max-width:80em;margin:1.5em auto 0}
+.cs-star__item{padding:1.25em 1.5em}
+.cs-star__l{display:inline-block;font-weight:700;font-size:.875em;padding:.2em .75em;border:var(--line);border-radius:10em;background:var(--yellow);margin-bottom:.6em}
+.cs-star__item p{margin:0;line-height:1.45}
+.next__hire{font-weight:700;margin-top:1.5em}
+@media (max-width:991px){.cs-star{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.cs-star{grid-template-columns:1fr}}
+</style>
+<style>
+.subj__toggle{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5em}
+.subj__toggle::-webkit-details-marker{display:none}
+.subj__toggle::after{content:"+";font-weight:700;font-size:1.2em;line-height:1}
+.subj[open] .subj__toggle::after{content:"\2212"}
+.subj__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25em;margin-top:2em}
+.subj__card{padding:1.5em 1.75em}
+.subj__pill{display:inline-flex;gap:.4em;align-items:center;font-weight:700;font-size:.875em;padding:.2em .8em;border:var(--line);border-radius:10em;background:var(--blue);margin-bottom:.75em}
+.subj__card h3{font-size:1.25em;margin:0 0 .4em}
+.subj__card p{margin:0;line-height:1.55}
+@media (max-width:767px){.subj__grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -556,6 +578,7 @@ img{display:block;max-width:100%}
         <div class="hero-win" id="heroWin"></div>
       </div>
       <dl class="cs-meta" id="heroMeta" data-reveal></dl>
+      <div class="cs-star" id="heroStar" data-reveal aria-label="Project in brief"></div>
     </div>
   </section>
 
@@ -709,6 +732,22 @@ img{display:block;max-width:100%}
     </div>
   </section>
 
+
+  <!-- 11. 8 SUBJECTS -->
+  <section class="cs-section" id="subjects" style="padding-top:0">
+    <div class="container">
+      <div class="cs-head" data-reveal>
+        <span class="cs-label"><span class="cs-label__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="a" x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect class="a" x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect class="a" x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect class="a" x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span>8 subjects</span>
+        <h2 class="h2">The whole project, <span class="h2__boxed">eight ways.</span></h2>
+        <p style="margin-top:1.25em;font-size:1.15em">The same project seen through eight lenses, from where it started to what it looks like.</p>
+      </div>
+      <details class="subj" data-reveal>
+        <summary class="btn subj__toggle">Show all eight</summary>
+        <div class="subj__grid"><article class="card subj__card"><span class="subj__pill">01 History</span><h3>Where it started</h3><p>In 2026, with Christmas approaching, a 45-year-old family bakery needed help with the wholesale shipping side of its business. For years, orders had been handled by hand, and the busiest season made the cost of that impossible to ignore. I designed the staff dashboard and prototyped it in Figma Make. It has not yet been measured in daily use.</p></article><article class="card subj__card"><span class="subj__pill">02 Geography</span><h3>Who and where</h3><p>Behind the shop counter, a small team runs wholesale shipping. Orders arrive through three channels: email, fax and the web, each in a different shape. Shipments go out through a parcel carrier with a 50 lb limit per package, and some customers send one order to many addresses.</p></article><article class="card subj__card"><span class="subj__pill">03 Physics</span><h3>The forces in the problem</h3><p>The orders were never the problem; re-keying them was. Every order had to be typed into the system by hand from three different formats, which invited typos in names, quantities and addresses. Heavy orders had to be split by hand to stay under the carrier limit, and multi-address orders multiplied the work at exactly the moment the team was busiest.</p></article><article class="card subj__card"><span class="subj__pill">04 Chemistry</span><h3>People and collaboration</h3><p>There was no budget for a formal research phase, so I ran 8 lean discovery activities with experienced staff, several with more than 7 years at the company: conversations, workflow observation, order document review and lifecycle mapping. One principle came out of that clearly: staff must stay the final decision-makers. So the design pairs AI with people, with AI doing the typing and staff accepting, rejecting or correcting each order.</p></article><article class="card subj__card"><span class="subj__pill">05 Mathematics</span><h3>What was measured</h3><p>Nothing has been measured yet, and the case study says so openly rather than guessing. When the dashboard is tested, the plan is to measure the time from order received to order entered, the number of re-key errors, and the share of AI-filled fields staff accept without changes. Those three numbers will show whether the queue saves time without adding risk.</p></article><article class="card subj__card"><span class="subj__pill">06 Biology</span><h3>Human needs and accessibility</h3><p>Peak season is stressful, and a wrong address on a holiday order hurts both the customer and the bakery&#x27;s name. Staff also needed to trust that AI would not quietly make mistakes. Every AI-filled value therefore shows a confidence score, where it came from and an audit trail of changes, and orders are reviewed by default until the system has earned more trust.</p></article><article class="card subj__card"><span class="subj__pill">07 English</span><h3>The story in one line</h3><p>&quot;AI does the typing. Staff make the call.&quot; The lesson I carry from this project is to let the system type and keep people deciding. It is the opposite of a black box: help that stays visible, checkable and reversible.</p></article><article class="card subj__card"><span class="subj__pill">08 Arts &amp; Design</span><h3>Visual evidence</h3><p>The dashboard overview and imported orders list show intake from all three channels in one place. The order review and AI autofill screens show confidence scores and sources beside each value, and the processing and fulfilment screens show shipments split at the 50 lb limit. Products and customers screens complete the 10-screen set, presented clearly as a prototype.</p></article></div>
+      </details>
+    </div>
+  </section>
+
   <!-- NEXT -->
   <section class="next">
     <div class="container">
@@ -720,6 +759,11 @@ img{display:block;max-width:100%}
           <a href="case-tractor-connect.html" class="btn is--light">Tractor Connect 2.0</a>
           <a href="case-billora-ai.html" class="btn is--light">Billora AI</a>
           <a href="index.html#speakers" class="btn">All case studies</a>
+        </div>
+        <p class="next__hire" style="position:relative">Hiring a product designer for complex workflows? I'd love to talk.</p>
+        <div class="next__btns" style="position:relative">
+          <a href="mailto:dayalasankaran@gmail.com?subject=Portfolio%20walkthrough" class="btn">Email me</a>
+          <a href="assets/Dayala-Sankaran-Resume.pdf?v=3" target="_blank" rel="noopener" class="btn is--light">View resume</a>
         </div>
       </div>
     </div>
@@ -766,6 +810,12 @@ const study = {
     summary: "Peak season was weeks away. A family bakery's wholesale orders arrive by email, fax and the website, and one order can ship to a dozen addresses under strict carrier limits. I designed a staff dashboard that imports those orders with AI, flags what needs a person, and carries each one from inbox to shipped box.",
     tags: ['Staff Dashboard', 'Operational Discovery', 'UX / UI Design', 'AI-assisted Intake', 'Figma Make'],
     meta: [['Role', 'Lead UX/UI Designer'], ['Client', 'Family-run sweets factory · US Midwest'], ['Approach', 'Lean operational discovery'], ['Platform', 'Desktop web · staff dashboard (admin next)'], ['Users', 'Order entry, shipping and fulfilment staff'], ['Status', 'Interactive prototype · active engagement']],
+    star: [
+      ['Situation', 'A 45-year-old sweets factory re-typed wholesale orders from email, fax and web before peak season.'],
+      ['Task', 'As lead designer with no research budget, create one place from inbox to shipped box.'],
+      ['Action', '8 discovery activities with long-tenure staff. AI import with confidence and source, 50 lb auto-split, address fixes.'],
+      ['Result', 'Interactive prototype, not yet measured. Baseline measures defined for launch.'],
+    ],
   },
   reality: {
     body: 'The client is a family-run Middle Eastern sweets factory in the US Midwest, more than 45 years old. Beyond the shop counter, much of the work is bulk and wholesale: retailers, caterers and grocery chains ordering trays of baklava, maamoul and knafeh for several locations at once, shipped by carrier. This project covers that operation; walk-in shop sales are out of scope.',
@@ -884,6 +934,7 @@ set('#heroWin', `<div class="hero-win__l"><div>${browser('imported-orders', 'imp
   <div class="hero-win__c">${browser('dashboard', 'dashboard', 1)}</div>
   <div class="hero-win__r"><div>${browser('order-review', 'order-review', 1)}</div></div>`);
 set('#heroMeta', h.hero.meta.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join(''));
+set('#heroStar', h.hero.star.map(([l, v], i) => `<div class="card cs-star__item" style="--i:${i}"><span class="cs-star__l">${l}</span><p>${v}</p></div>`).join(''));
 
 set('#realityBody', h.reality.body);
 set('#beats', h.reality.beats.map(([t, p], i) => `<article class="card beat" data-reveal style="--i:${i}"><span class="beat__n">${i + 1}</span><h3>${t}</h3><p>${p}</p></article>`).join(''));
