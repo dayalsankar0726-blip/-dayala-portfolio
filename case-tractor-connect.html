@@ -225,6 +225,9 @@ img{display:block;max-width:100%}
 .method{display:inline-flex;align-items:center;gap:.5em;background:var(--light-plus);border:var(--line);border-radius:10em;padding:.45em 1em .45em .45em;font-weight:700}
 .method b{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--dark);color:#fff;font-size:.8em}
 .research-imgs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5em}
+/* Research photos share one frame size; the full image opens on click. */
+.research-imgs .figure__frame{aspect-ratio:16/9}
+.research-imgs .figure img{height:100%;object-fit:cover;object-position:50% 50%}
 .quote{margin:var(--section) auto 0;max-width:52em;text-align:center}
 .quote blockquote{font-family:var(--display);font-size:2.4em;line-height:1.1;text-wrap:balance}
 .quote blockquote::before{content:"“";display:block;font-size:2em;line-height:.6;color:var(--orange)}
