@@ -153,6 +153,42 @@
     'case-staff-dashboard.html': 'Stop re-keying wholesale orders by hand and catch costly shipping errors before a label prints.',
     'case-billora-ai.html': 'Replace four billing tools with one flow, for faster month-ends and fewer invoice errors.'
   };
+  // Each card on a case study page tells a different part of the story: the business aim, what research found, and the result.
+  const CASE_NOTES = {
+    'case-tractor-connect.html': {
+      hero: ['Business goal', 'Keep owners solving problems in the app and working with their dealer. Research used 6 methods with owners, fleet managers and dealer technicians.'],
+      goal: ['What research found', 'Interviews showed a fault code makes owners stop everything. Plain words and one clear next step keep the tractor, and the work, moving.'],
+      impact: [
+        ['Business result', '88% task success across 9 moderated sessions, above the 85% target agreed with stakeholders before testing.'],
+        ['Business result', 'Fault to action in 74 seconds, under the 90 second target. Less guessing and less downtime in the field.'],
+        ['Business result', '78% ordered parts without calling the dealer. Research showed parts orders dying on the phone; now they finish in the app.'],
+      ],
+    },
+    'case-staff-dashboard.html': {
+      hero: ['Business goal', 'Get through peak season without retyping every order. Lean discovery with staff who have run the orders for 7+ years.'],
+      goal: ['What research found', 'Watching orders being entered showed the cost was retyping, not volume. The system does the typing; staff keep the decisions.'],
+      impact: [
+        ['Business result', 'Email, fax and web orders land in one review queue, each checked against its source, so nothing slips through.'],
+        ['Business result', 'Carrier rules learned from shipping staff are built in: heavy orders split at 50 lb before a label prints, not after.'],
+      ],
+    },
+    'case-billora-ai.html': {
+      hero: ['Business goal', 'One platform from approved hours to a reconciled payment, replacing four tools. Research began with the PRD and sessions with HR and finance.'],
+      goal: ['What research found', 'Watching a real billing cycle showed the cost came after the invoice: approvals, follow-ups and matching payments.'],
+      impact: [
+        ['Business result', 'About 60% less time to prepare an invoice in UAT, because rates, currency and GST come from master data, not hand maths.'],
+        ['Business result', 'Invoice sign-off within 48 hours in UAT. One approval queue with SLA timers replaced open-ended email threads.'],
+      ],
+    },
+  };
+  const caseNote = host => {
+    const notes = CASE_NOTES[page];
+    if (!notes) return null;
+    if (host.matches('.cs-hero__stage')) return notes.hero;
+    if (host.matches('.goal')) return notes.goal;
+    if (host.matches('#impact .card')) return notes.impact[[...host.parentElement.querySelectorAll(':scope > .card')].indexOf(host)] || null;
+    return null;
+  };
   const page = location.pathname.split('/').pop() || 'index.html';
   const plan = PLANS[page];
   if (!plan) return;
@@ -187,8 +223,9 @@
       card.style.backgroundRepeat = 'repeat';
       const host = card.closest('.speaker-card') || card;
       const goal = GOALS[home ? host.querySelector('.speaker-card__link')?.getAttribute('href') : page];
-      host.dataset.lawName = goal ? 'Business goal' : NOTES[law][0];
-      host.dataset.lawDescription = goal || descriptions[law];
+      const [noteName, noteText] = caseNote(host) || (goal ? ['Business goal', goal] : [NOTES[law][0], descriptions[law]]);
+      host.dataset.lawName = noteName;
+      host.dataset.lawDescription = noteText;
       host.dataset.lawColor = getComputedStyle(card).backgroundColor;
       const update = () => {card.style.backgroundImage = !motion.matches && host.matches(':hover, :focus-within') ? animated : normal;};
       ['pointerenter','pointerleave','focusin','focusout'].forEach(event=>host.addEventListener(event,update));
