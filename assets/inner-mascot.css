@@ -33,7 +33,7 @@ body:has(.welcome__h2-box-wrap:hover) .welcome-sun__transform .mascot:not(.is--r
 
 /* Mascot chat: a real message bubble, solid white, compact, label on its own line. */
 .sunny-fixed .sun-chat-combo{align-items:flex-end;gap:1em}
-.sunny-fixed .chat-cloud{background:#fff!important;background-image:none!important;color:var(--dark);border:1px solid rgba(35,48,31,.14);border-radius:1.15em 1.15em 1.15em .3em;padding:.6em .85em .65em;max-width:min(16em,calc(100vw - 9em));box-shadow:0 .35em 1.2em rgba(20,28,18,.22),0 .05em .2em rgba(20,28,18,.12);margin-bottom:.35em}
+.sunny-fixed .chat-cloud{background:#fff!important;background-image:none!important;color:var(--dark);border:1px solid var(--dark);border-radius:1.15em 1.15em 1.15em .3em;padding:.6em .85em .65em;max-width:min(16em,calc(100vw - 9em));box-shadow:0 .5em 0 rgba(0,0,0,.15);margin-bottom:.35em}
 .sunny-fixed .chat-cloud__point{display:none}
 .sunny-fixed .chat-cloud__p{font-size:.8em;font-weight:500;line-height:1.4;letter-spacing:0;white-space:normal}
 .sunny-fixed .chat-cloud__label{display:flex;align-items:center;gap:.45em;margin-bottom:.25em;font-size:.82em;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:rgba(35,48,31,.62)}
