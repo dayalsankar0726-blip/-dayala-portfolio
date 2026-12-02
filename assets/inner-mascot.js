@@ -8,8 +8,11 @@
   const cloud = root.querySelector('.chat-cloud');
   const text = root.querySelector('.chat-cloud__p');
   const show = (message = "Hi, I'm Dayala.", color = null) => {
-    text.textContent = message;
-    cloud.style.setProperty('--chat-fill', color ? `color-mix(in srgb, ${color} 35%, var(--light) 65%)` : 'var(--orange)');
+    const [label, body] = message.includes(': ') ? [message.slice(0, message.indexOf(': ')), message.slice(message.indexOf(': ') + 2)] : ['', message];
+    text.textContent = '';
+    if (label) { const tag = document.createElement('span'); tag.className = 'chat-cloud__label'; tag.textContent = label; text.append(tag); }
+    text.append(body);
+    cloud.style.setProperty('--chat-dot', color || 'var(--orange)');
     cloud.classList.add('is-visible');
   };
   const hide = () => cloud.classList.remove('is-visible');
