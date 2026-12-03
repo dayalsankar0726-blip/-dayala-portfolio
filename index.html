@@ -868,6 +868,14 @@ main{position:relative;overflow-x:clip}
  .career__date{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){.career__step.is--active .career__node{animation:none}.career__node,.career__card{transition:none}}
+/* The heading pins under the nav; the cards stack directly below it */
+.career__header{position:sticky;top:var(--nav-h);z-index:20;background:var(--dark);box-shadow:0 0 0 100vmax var(--dark);clip-path:inset(0 -100vmax);padding:1.6em 0 1.4em;margin-bottom:2.5em}
+.career__header .h2{margin-bottom:.2em}
+/* a short hold once the last card has landed, before the section scrolls away */
+.career__timeline{padding-bottom:3em}.career__timeline:before{bottom:6em}.career{padding-bottom:6em}
+@media(max-width:767px){.career__timeline{padding-bottom:2em}.career__timeline:before{bottom:4.5em}.career{padding-bottom:4em}}
+.career__header>p:last-child{margin-top:.6em}
+@media(max-width:767px){.career__header{padding:.9em 0 .8em;margin-bottom:1.2em}.career__eyebrow{margin-bottom:.6em}.career__header .h2{font-size:1.95em;white-space:nowrap}.career__header>p:last-child{margin-top:.3em;font-size:.85em}}
 
 </style>
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
@@ -1329,6 +1337,11 @@ $('#expectList').innerHTML = careerSteps.map(([year, role, company, dates, summa
 // Stacked career cards: the newest stuck card is active, cards under it step back, and the line fills to its node
 (() => {
   const list = $('#expectList'), steps = [...list.children];
+  const header = $('.career__header');
+  // Cards stick just under the pinned heading, whatever height it wraps to.
+  const setStackTop = () => list.style.setProperty('--stack-top', (header.getBoundingClientRect().height + parseFloat(getComputedStyle(header).top) + 12) + 'px');
+  setStackTop();
+  new ResizeObserver(() => { setStackTop(); queue(); }).observe(header);
   let raf = 0;
   const update = () => {
     raf = 0;
