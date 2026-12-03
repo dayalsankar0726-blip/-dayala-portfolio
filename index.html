@@ -8,6 +8,8 @@ try {
   const saved = JSON.parse(sessionStorage.getItem('spot:' + location.pathname) || 'null');
   const navigation = performance.getEntriesByType('navigation')[0];
   if ((navigation?.type === 'reload' || document.wasDiscarded) && saved?.y > 40) document.documentElement.classList.add('is-section-reload');
+  // Arriving from another page with a section link (e.g. a case study's "All work") skips the intro too.
+  else if (navigation?.type !== 'reload' && location.hash.length > 1) document.documentElement.classList.add('is-section-reload');
 } catch (e) {}
 </script>
 <style>html.is-section-reload .loading-screen{display:none}</style>
@@ -1414,6 +1416,15 @@ const SPOT = (() => {
 })();
 window.scrollTo(0, 0);
 
+// A link from another page to a home section (index.html#speakers) lands on that section.
+const HASH_TARGET = (() => {
+  try {
+    const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+    if (nav === 'reload' || SPOT.pending() || location.hash.length < 2) return null;
+    return document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  } catch (e) { return null; }
+})();
+
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sunTransformText = $('.welcome-sun__transform .chat-cloud__p').textContent;
 let lenis;
@@ -1852,6 +1863,16 @@ document.fonts.ready.then(() => {
     initStickers();
     ScrollTrigger.refresh();
     SPOT.go((y, done) => { lenis.scrollTo(y, { immediate: true, force: true }); done(); });
+  } else if (HASH_TARGET) {
+    // Show the finished hero underneath, then jump straight to the linked section.
+    gsap.set('.loading-screen', { autoAlpha: 0 });
+    positionVerticalRainbow();
+    rainbowsScrolltrigger();
+    ScrollTrigger.refresh();
+    const goToHash = () => lenis.scrollTo(HASH_TARGET, { immediate: true, force: true, offset: -document.querySelector('.nav-bar').getBoundingClientRect().height });
+    goToHash();
+    // Images above the section can still change its position, so settle once more after load.
+    addEventListener('load', () => { ScrollTrigger.refresh(); goToHash(); }, { once: true });
   } else if (SPOT.pending()) {
     // A section reload shows the finished hero, then glides back without the intro.
     gsap.set('.loading-screen', { autoAlpha: 0 });
