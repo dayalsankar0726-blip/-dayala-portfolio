@@ -850,6 +850,24 @@ main{position:relative;overflow-x:clip}
  .career__foundations{padding:1.3em;margin-top:.5em}.career__foundations span{font-size:.7em}
 }
 @media(prefers-reduced-motion:reduce){.career__card{transition:none}.career__card:hover{transform:none}}
+/* Career cards stack as you scroll; the active card's node is the pointer, and the line fills down to it */
+.career__timeline{--stack-top:calc(var(--nav-h) + 2em)}
+.career__timeline:after{content:"";position:absolute;left:13em;top:1.8em;width:.18em;height:var(--career-fill,0px);background:var(--yellow);border-radius:.1em;pointer-events:none}
+.career__step{position:sticky;top:calc(var(--stack-top) + var(--i) * 1.4em);z-index:calc(var(--i) + 1);padding-bottom:0;margin-bottom:3.5em}
+.career__step:last-child{margin-bottom:0}
+.career__date{background:var(--dark);margin-top:-1px}
+.career__node{z-index:2;transition:opacity .25s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.career__card{transition:transform .2s ease,scale .35s ease,filter .35s ease;transform-origin:50% 0}
+.career__step.is--behind .career__node{opacity:0}
+.career__step.is--behind .career__card{scale:.97;filter:brightness(.9)}
+.career__step.is--active .career__node{transform:scale(1.3);animation:career-ping 1.8s ease-out infinite}
+@keyframes career-ping{0%{box-shadow:0 0 0 .45em var(--dark),0 0 0 .45em var(--career-accent)}70%,100%{box-shadow:0 0 0 .45em var(--dark),0 0 0 1.2em transparent}}
+@media(max-width:767px){
+ .career__timeline:after{left:.65em;top:.6em}
+ .career__step{top:var(--stack-top);margin-bottom:2.5em;padding-bottom:.6em;background:var(--dark)}
+ .career__date{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.career__step.is--active .career__node{animation:none}.career__node,.career__card{transition:none}}
 
 </style>
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
@@ -1298,7 +1316,7 @@ const careerMarks = {
   'Sundaram Clayton': '<img src="assets/logos/color/tvs.png" alt="TVS Sundaram Clayton" class="career__logo career__logo--tvs">',
 };
 $('#expectList').innerHTML = careerSteps.map(([year, role, company, dates, summary, tags, accent], i) => `
-  <li class="career__step" style="--career-accent:${accent}">
+  <li class="career__step" style="--career-accent:${accent};--i:${i}">
     <div class="career__date"><span>${year}</span>${i === 0 ? '<b>Currently</b>' : ''}</div>
     <span class="career__node" aria-hidden="true"></span>
     <article class="career__card">
@@ -1307,6 +1325,26 @@ $('#expectList').innerHTML = careerSteps.map(([year, role, company, dates, summa
       <ul class="career__tags" aria-label="Skills">${tags.map(t => `<li>${t}</li>`).join('')}</ul>
     </article>
   </li>`).join('');
+
+// Stacked career cards: the newest stuck card is active, cards under it step back, and the line fills to its node
+(() => {
+  const list = $('#expectList'), steps = [...list.children];
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    let active = 0;
+    steps.forEach((s, i) => { if (s.getBoundingClientRect().top <= parseFloat(getComputedStyle(s).top) + 2) active = i; });
+    steps.forEach((s, i) => { s.classList.toggle('is--active', i === active); s.classList.toggle('is--behind', i < active); });
+    const node = steps[active].querySelector('.career__node').getBoundingClientRect();
+    const start = parseFloat(getComputedStyle(list, '::after').top) || 0;
+    const fill = Math.max(0, node.top + node.height / 2 - list.getBoundingClientRect().top - start);
+    list.style.setProperty('--career-fill', Math.min(fill, list.offsetHeight) + 'px');
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
 
 // Story grid: life photos
 $('#communityGrid').innerHTML = [
