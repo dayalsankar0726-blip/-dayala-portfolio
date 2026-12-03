@@ -458,6 +458,14 @@ img{display:block;max-width:100%}
 /* Heading pills, everywhere: cream text with a thin dark rim, so the pill word never matches the heading
    around it (dark heading on light sections, light heading on dark bands) and stays readable on every fill */
 .h2__boxed.h2__boxed.h2__boxed.h2__boxed{color:#FBF1CC!important;-webkit-text-stroke:.07em var(--dark);paint-order:stroke fill;text-shadow:0 .06em 0 rgba(0,0,0,.22)!important}
+.story__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5em}
+.story__card{overflow:hidden;display:flex;flex-direction:column}
+.story__card img{display:block;width:100%;height:auto;aspect-ratio:495/491;object-fit:cover;border-bottom:var(--line)}
+.story__cap{display:flex;gap:.8em;padding:1.1em 1.25em 1.3em;font-size:1.05em;line-height:1.4;font-weight:600}
+.story__cap b{flex-shrink:0;display:inline-grid;place-items:center;width:1.9em;height:1.9em;border:var(--line);border-radius:50%;background:var(--yellow);font-size:.8em}
+.story__card:last-child .story__cap b{background:var(--orange)}
+@media (max-width:991px){.story__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:767px){.story__grid{grid-template-columns:1fr;gap:1.25em}.story__cap{font-size:1em}}
 </style>
 <link rel="stylesheet" href="assets/inner-mascot.css?v=3">
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
@@ -538,6 +546,25 @@ img{display:block;max-width:100%}
       </div>
       <div class="grid is--4 beats" id="beats"></div>
       <div class="stats" id="stats" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- 2b. STORY -->
+  <section class="cs-section story" id="story">
+    <div class="container">
+      <div class="cs-head" data-reveal>
+        <span class="cs-label"><span class="cs-label__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect class="a" x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M12 4v16"/></svg></span>The story</span>
+        <h2 class="h2">One warning light. <span class="h2__boxed is--orange">One lost afternoon.</span></h2>
+        <p>Robert, 58, farms in Tennessee. This is a normal day with the old app, pieced together from interviews and field research.</p>
+      </div>
+      <div class="story__grid">
+        <article class="card story__card" data-reveal style="--i:0"><img src="assets/case/tractor/story/tractor-story-01.webp" alt="Robert ploughing at golden hour when a red warning light comes on in the tractor cab" width="495" height="491" loading="lazy"><p class="story__cap"><b>01</b>Robert is ploughing before sunset when a red warning light comes on in the cab.</p></article>
+        <article class="card story__card" data-reveal style="--i:1"><img src="assets/case/tractor/story/tractor-story-02.webp" alt="Robert holding his phone, which shows only a warning triangle and the code SPN 1234" width="495" height="491" loading="lazy"><p class="story__cap"><b>02</b>He opens the app. It shows a code, SPN 1234, and nothing about how serious it is.</p></article>
+        <article class="card story__card" data-reveal style="--i:2"><img src="assets/case/tractor/story/tractor-story-03.webp" alt="Robert holding his phone up to the sky in an open field with no signal" width="495" height="491" loading="lazy"><p class="story__cap"><b>03</b>He looks for more detail, but the field has no signal and the app goes silent.</p></article>
+        <article class="card story__card" data-reveal style="--i:0"><img src="assets/case/tractor/story/tractor-story-04.webp" alt="Robert reading Service due 200 hr while thinking of a calendar and a wheat harvest" width="495" height="491" loading="lazy"><p class="story__cap"><b>04</b>Service is “due at 200 hr”. Robert plans by seasons and harvests, not engine hours.</p></article>
+        <article class="card story__card" data-reveal style="--i:1"><img src="assets/case/tractor/story/tractor-story-05.webp" alt="Robert at his kitchen table holding a filter and calling the dealer" width="495" height="491" loading="lazy"><p class="story__cap"><b>05</b>He finds a part in the app but can’t tell if it fits, so he calls the dealer to check.</p></article>
+        <article class="card story__card" data-reveal style="--i:2"><img src="assets/case/tractor/story/tractor-story-06.webp" alt="At dusk Robert leans on his idle tractor in a half-ploughed field, on hold on the phone" width="495" height="491" loading="lazy"><p class="story__cap"><b>06</b>By dusk the tractor sits idle, the field is half done, and Robert is still on hold.</p></article>
+      </div>
     </div>
   </section>
 
