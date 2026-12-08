@@ -838,7 +838,7 @@ const study = {
     tags: ['Staff Dashboard', 'Operational Discovery', 'UX / UI Design', 'AI-assisted Intake', 'Figma Make'],
     meta: [['Role', 'Lead UX/UI Designer'], ['Client', 'Family-run sweets factory · US Midwest'], ['Approach', 'Lean operational discovery'], ['Platform', 'Desktop web · staff dashboard (admin next)'], ['Users', 'Order entry, shipping and fulfilment staff'], ['Status', 'Interactive prototype · active engagement']],
     star: [
-      ['Situation', 'A 45-year-old sweets factory re-typed wholesale orders from email, fax and web before peak season.'],
+      ['Situation', 'A 45-year-old sweets factory re-typed wholesale orders by hand: at last Christmas peak, ~900 orders took staff 60+ hours.'],
       ['Task', 'As lead designer with no research budget, create one place from inbox to shipped box.'],
       ['Action', '8 discovery activities with long-tenure staff. AI import with confidence and source, 50 lb auto-split, address fixes.'],
       ['Result', 'Interactive prototype, not yet measured. Baseline measures defined for launch.'],
@@ -852,12 +852,12 @@ const study = {
       ['Shipping has hard rules', "Carriers cap a package at 50 lb, so heavy orders must be split, and one wrong address means a box that doesn't arrive."],
       ['Status lives in people', 'Which orders are imported, labelled, packed or delayed was answered by asking around, not by looking.'],
     ],
-    stats: [['45+ yrs', 'Family-run, built on craft and consistency rather than software'], ['3', 'Order channels: email, fax and the website'], ['1 → many', 'One wholesale order, many ship-to addresses'], ['50 lb', 'Carrier limit per package, so heavy orders split into shipments']],
+    stats: [['45+ yrs', 'Family-run, built on craft and consistency rather than software'], ['3', 'Order channels: email, fax and the website'], ['60+ hrs', 'To key in ~900 orders by hand at last Christmas peak, as reported by staff'], ['50 lb', 'Carrier limit per package, so heavy orders split into shipments']],
   },
   problem: {
     statement: 'Every order had to be read from its source, typed in, checked against addresses and carrier rules, then chased through packing and shipping, with no single place that showed where it stood. Peak season multiplied all of it.',
     pains: [
-      ['Manual re-entry', 'Staff read each email, fax or web order and typed every line, customer and address into the system by hand.'],
+      ['Manual re-entry', 'Staff read each email, fax or web order and typed every line, customer and address into the system by hand. At last Christmas peak, they told us about 900 orders took more than 60 hours to enter.'],
       ['Shipping errors found late', 'Overweight packages and invalid addresses surfaced at the label or after dispatch, when they cost the most to fix.'],
       ['Many destinations per order', 'Splitting one order across stores and warehouses, each with its own method and box, was done by memory and spreadsheet.'],
       ['No live view of the work', 'Nobody could see at a glance what had been imported, what was ready to ship, or what was stuck.'],
@@ -932,7 +932,7 @@ const study = {
   impact: {
     body: 'This is an active engagement and the prototype has no usage data yet, so nothing here is a measured result. These are what the design puts in place, and the outcomes it was built to produce.',
     metrics: [['3', '', 'Channels, one review queue', 'Email, fax and the website'], ['50', ' lb', 'Carrier limit built in', 'Shipments split automatically'], ['10', '', 'Staff screens', 'From intake to fulfilment'], ['1', '', 'Dashboard for every exception', 'Imports, delays, addresses, stock']],
-    note: 'To measure success, first set a baseline with the current process: time from an order arriving to being submitted, corrections to extracted orders, address errors caught before labels, returned shipments, and time to find an order\'s status. Then compare equivalent orders after launch. No target percentages are claimed before that baseline exists.',
+    note: 'Staff gave us the starting point: at last Christmas peak, about 900 orders took more than 60 hours of manual entry, the one task they most wanted automated. To measure success, compare entry time for an equivalent peak batch against that figure, along with time from an order arriving to being submitted, corrections to extracted orders, address errors caught before labels, returned shipments, and time to find an order\'s status. No reduction is claimed until that comparison has been run.',
     beforeAfter: [
       ['Orders read from email and fax, then typed in by hand', 'Imported by AI and checked against the source'],
       ['Heavy orders split by hand to meet carrier limits', 'Split and balanced automatically at 50 lb'],
