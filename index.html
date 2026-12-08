@@ -902,7 +902,7 @@ main{position:relative;overflow-x:clip}
           <li><a href="#passion" data-anchor-target="#passion" class="underline-link">Passion</a></li>
           <li><a href="#story" data-anchor-target="#story" class="underline-link">Skills</a></li>
         </ul>
-        <a href="assets/Dayala-Sankaran-Resume.pdf?v=3" target="_blank" rel="noopener" class="btn" data-hover-sun-happy><span class="btn__span">Resume</span></a>
+        <a href="assets/Dayala-Sankaran-Resume-2026.pdf" target="_blank" rel="noopener" class="btn" data-hover-sun-happy><span class="btn__span">Resume</span></a>
       </div>
     </div>
     <div class="nav-logo__wrap"><a href="#" class="nav-logo" aria-label="Dayala home"><img class="ds-logo" src="assets/brand/ds-logo.svg?v=3" alt="DS logo" width="600" height="600" fetchpriority="high"></a></div>
@@ -1025,8 +1025,8 @@ main{position:relative;overflow-x:clip}
         <div class="community__col-text">
           <h2 class="h2 community__h2" id="passionTitle"><span>Beyond The Screen,</span><span class="h2__boxed is--sm is--tilt-r1">My Passion</span></h2>
           <p class="community__p">Away from the screen, I head for the hills. <b>Trekking</b>, <b>summit climbs</b> and <b>field visits</b> with friends keep me curious about how people live and work, and that curiosity comes back into every design.</p>
-          <a href="assets/Dayala-Sankaran-Resume.pdf?v=3" target="_blank" rel="noopener" class="btn" data-hover-sun-happy><span class="btn__span">View Resume</span></a>
-          <a href="assets/Dayala-Sankaran-ATS-One-Page-Resume-v3.pdf" download class="btn is--light" data-hover-sun-happy aria-label="Download one-page ATS resume"><span class="btn__span">Download ATS Resume</span></a>
+        <a href="assets/Dayala-Sankaran-Resume-2026.pdf" target="_blank" rel="noopener" class="btn" data-hover-sun-happy><span class="btn__span">View Resume</span></a>
+          <a href="assets/Dayala-Sankaran-Resume-2026.pdf" download class="btn is--light" data-hover-sun-happy aria-label="Download one-page ATS resume"><span class="btn__span">Download ATS Resume</span></a>
         </div>
         <div class="community__col-grid" id="communityGrid"></div>
       </div>
@@ -1096,7 +1096,7 @@ main{position:relative;overflow-x:clip}
         <div class="prefooter__wave-wrap is--rotated">WAVE</div>
         <div class="prefooter__content">
           <h2 class="h2">Designing SaaS &amp; AI Products Through Clarity, Empathy &amp; Accessible Thinking</h2>
-          <p>Product Designer with 6+ years of experience designing enterprise SaaS and AI-powered products, simplifying complex workflows with research, design systems, and accessible interaction design.</p>
+          <p>Senior UX/UI Designer with 6+ years in UX/UI, designing enterprise SaaS and AI-powered products and simplifying complex workflows with research, design systems, and accessible interaction design.</p>
           <a href="mailto:dayalasankaran@gmail.com" class="btn is--light" data-hover-sun-happy><span class="btn__span">Email Me</span></a>
         </div>
       </div>
@@ -1273,7 +1273,7 @@ const tablet = (f, alt) => `<div class="tablet dev-ease"><div class="tablet__she
 const laptop = (list, alt) => `<div class="laptop dev-ease"><div class="laptop__lid"><div class="laptop__inner"><span class="laptop__notch"><span></span></span>${screenHTML(list, alt)}</div></div><div class="laptop__base"><span></span></div></div>`;
 const coverText = t => `<div class="cover__text"><div><p class="cover__kicker">${t.kicker}</p><p class="cover__headline">${t.headline}</p></div>${t.stat ? `<span class="cover__stat">${t.stat}</span>` : ''}</div>`;
 const COVERS = {
-  tractor: { brand: 'var(--orange)', text: { kicker: 'Connected tractor', headline: 'Fault codes, translated for farmers.', stat: 'SUS 81' },
+  tractor: { brand: 'var(--orange)', text: { kicker: 'Connected tractor', headline: 'Fault codes, translated for farmers.' },
     phones: ['tractor-07-health-monitoring', ['tractor-04-home-dashboard', 'tractor-09-fault-repair-detail', 'tractor-11-maintenance-record', 'tractor-19-parts-detail'], 'tractor-21-ask-tractor'] },
   bakery: { brand: 'var(--mango)', text: { kicker: 'Wholesale bakery · Staff dashboard', headline: 'From any inbox to a shipped box.', stat: 'Prototype' },
     devices: [['bakery-ops-dashboard', 'bakery-ops-imported-orders', 'bakery-ops-order-entry', 'bakery-ops-order-review'], 'bakery-ops-imported-orders', 'bakery-ops-order-review'] },
@@ -1289,9 +1289,9 @@ const coverHTML = (key, name) => {
 };
 
 const speakers = [
-  ['AgriTech', 'Tractor Connect', "Redesigned a connected-tractor app so farmers get <b>plain-language answers</b> instead of fault codes. <b>88%</b> task success and a SUS score of <b>81</b>.", 'assets/work/prototype-poster.webp', '50% 20%', 'tractor'],
+  ['AgriTech', 'Tractor Connect', "Redesigned a connected-tractor app so farmers get <b>plain-language answers</b> instead of fault codes. Success measures were defined as targets; outcome figures are still being verified.", 'assets/work/prototype-poster.webp', '50% 20%', 'tractor'],
   ['Operations', 'Bakery Orders', 'A staff dashboard that imports wholesale orders from <b>email, fax and the web</b> with AI, then carries each one through review, shipping and <b>fulfilment</b>.', 'assets/work/bakery-ops-dashboard.webp', '0% 0%', 'bakery'],
-  ['FinTech', 'Billora AI', 'One platform that takes consultant hours all the way to a <b>reconciled bank payment</b>, replacing four tools. Around <b>60% faster</b> invoicing in UAT.', 'assets/work/billora-dashboard.webp', '0% 0%', 'billora'],
+  ['FinTech', 'Billora AI', 'One platform that takes consultant hours all the way to a <b>reconciled bank payment</b>, bringing a four-tool process into one workflow. Early UAT on real invoices reported around <b>60% faster preparation</b>; the sample size was not recorded.', 'assets/work/billora-dashboard.webp', '0% 0%', 'billora'],
 ];
 // Case studies that have an inner page
 const CASE_PAGES = { tractor: 'case-tractor-connect.html', bakery: 'case-staff-dashboard.html', billora: 'case-billora-ai.html' };
@@ -1312,7 +1312,7 @@ $('#speakersRow').insertAdjacentHTML('beforeend', '<div class="speakers__stack">
 
 // Career timeline: most recent experience first
 const careerSteps = [
-  ['2022 to Now', 'Senior UX/UI Designer', 'Info Services', 'Aug 2022 to Present', 'Leading UX for enterprise SaaS and AI products: a Figma design system cut iteration time by 40%, AI-integrated workflows sped task completion by 32%, A/B tests lifted task efficiency by 15%, and research-led UX strategy raised project efficiency by 25%.', ['Enterprise SaaS', 'Design systems', 'Accessibility'], 'var(--mango)'],
+  ['2022 to Now', 'Senior UX/UI Designer', 'Info Services', 'Aug 2022 to Present', 'Leading UX for enterprise SaaS and AI products, from research and workflow analysis through interaction design, prototyping, and implementation with product and engineering teams.', ['Enterprise SaaS', 'Design systems', 'Accessibility'], 'var(--mango)'],
   ['2020 to 2022', 'UX/UI Designer', 'MacApp Studio', 'Jul 2020 to Aug 2022', 'Turning product ideas into clear interfaces and thoughtful experiences across mobile and web.', ['Product design', 'Mobile & web', 'Prototyping'], 'var(--pink)'],
   ['2019 to 2020', 'Graphic Designer', 'Madura Digitals', 'Jan 2019 to Jun 2020', 'Building a visual foundation through branding and digital design, before moving deeper into product experiences.', ['Branding', 'Visual design', 'Digital'], 'var(--orange)'],
   ['2017 to 2018', 'Engineering Apprentice', 'Sundaram Clayton', 'Jul 2017 to Jul 2018', 'Working on the BMW RR 310 engine line taught me precision, quality, and how small details shape the whole experience.', ['Mechanical engineering', 'Quality', 'Precision'], 'var(--yellow)'],
@@ -1352,6 +1352,14 @@ $('#expectList').innerHTML = careerSteps.map(([year, role, company, dates, summa
     const start = parseFloat(getComputedStyle(list, '::after').top) || 0;
     const fill = Math.max(0, node.top + node.height / 2 - list.getBoundingClientRect().top - start);
     list.style.setProperty('--career-fill', Math.min(fill, list.offsetHeight) + 'px');
+    // Once the stack scrolls away, the pinned heading leaves with the top card instead of covering the stack.
+    const first = steps[0];
+    const lift = Math.max(0, parseFloat(getComputedStyle(first).top) - first.getBoundingClientRect().top);
+    const shown = parseFloat(header.dataset.lift || 0);
+    const natural = Math.max(0, parseFloat(getComputedStyle(header).top) - (header.getBoundingClientRect().top + shown));
+    const move = Math.max(0, lift - natural);
+    header.dataset.lift = move;
+    header.style.transform = move ? `translateY(${-move}px)` : '';
   };
   const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
   addEventListener('scroll', queue, { passive: true });
@@ -1387,7 +1395,7 @@ $('#tweets').innerHTML = testimonials.map((t, i) => `<div class="tweets__content
 
 // FAQ
 const plus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13" stroke="#23301F" stroke-width="2.25" stroke-linecap="round"/></svg>';
-const faqBtn = '<a href="assets/Dayala-Sankaran-Resume.pdf?v=3" target="_blank" rel="noopener" class="btn" data-hover-sun-happy><span class="btn__span">View Resume</span></a>';
+const faqBtn = '<a href="assets/Dayala-Sankaran-Resume-2026.pdf" target="_blank" rel="noopener" class="btn" data-hover-sun-happy><span class="btn__span">View Resume</span></a>';
 $('#faqList').innerHTML = [
   ['Are you open to work?', '<p>Yes. I&rsquo;m available for Senior UX/UI roles and projects.</p><p>Reach me at dayalasankaran@gmail.com, or grab my resume.</p>' + faqBtn],
   ['Where are you based?', '<p>I&rsquo;m based in Chennai and work as a Senior UX/UI Designer at Info Services, leading UX design for enterprise SaaS platforms.</p><p>I&rsquo;m open to opportunities in all locations with a positive, supportive work environment.</p>'],
