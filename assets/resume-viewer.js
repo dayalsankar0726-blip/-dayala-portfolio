@@ -5,8 +5,8 @@
    Open give the real PDF. Without JavaScript the links open the PDF directly.
    When the resume changes, regenerate assets/resume-preview.jpg too. */
 (function () {
-  var PDF = 'assets/Dayala-Sankaran-Resume.pdf?v=3';
-  var IMG = 'assets/resume-preview.jpg?v=1';
+  var PDF = 'assets/Dayala-Sankaran-Resume.pdf?v=4';
+  var IMG = 'assets/resume-preview.jpg?v=2';
   var FILE = 'Dayala-Sankaran-Resume.pdf';
 
   var css = [
