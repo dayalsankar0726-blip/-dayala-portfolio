@@ -1869,7 +1869,7 @@ function initCSSMarquee() {
 
 // Speaker name tag follows the mouse inside each card
 function initStickyCursor() {
-  if (('ontouchstart' in window) || navigator.maxTouchPoints > 0) return;
+  if (('ontouchstart' in window) || navigator.maxTouchPoints > 0) return initTouchCursor();
   const OX = 8, OY = 40;
   $$('[data-sticky-cursor]').forEach(c => {
     const tgt = c.querySelector('[data-sticky-cursor-target]'); if (!tgt) return;
@@ -1886,6 +1886,24 @@ function initStickyCursor() {
     c.addEventListener('mouseleave', () => { inside = false; gsap.to(tgt, { x: 0, y: 0, duration: 0.5, ease: 'cubic-default', overwrite: 'auto' }); });
     addEventListener('scroll', () => inside && last && go(last), { passive: true });
     addEventListener('resize', () => { measure(); inside && last && go(last); });
+  });
+}
+
+// Touch screens have no mouse to follow: each card's arrow label glides in when the card comes into view, then hovers gently
+function initTouchCursor() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $$('[data-sticky-cursor]').forEach(c => {
+    const tgt = c.querySelector('[data-sticky-cursor-target]'); if (!tgt) return;
+    let float = null, played = false;
+    gsap.set(tgt, { opacity: 0 });
+    const enter = () => {
+      if (!played) {
+        played = true;
+        gsap.fromTo(tgt, { x: -c.offsetWidth * .35, y: -c.offsetHeight * .3, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.1, ease: 'power3.out', onComplete: hover });
+      } else hover();
+    };
+    const hover = () => { float = float || gsap.to(tgt, { x: -10, y: -8, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1 }); float.play(); };
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? enter() : float && float.pause()), { threshold: .45 }).observe(c);
   });
 }
 
@@ -2255,5 +2273,6 @@ if ('IntersectionObserver' in window) {
 </style>
 <script src="assets/card-patterns.js?v=6"></script>
 <script src="assets/resume-viewer.js?v=3" defer></script>
+<script src="assets/nav-menu.js?v=2"></script>
 </body>
 </html>
