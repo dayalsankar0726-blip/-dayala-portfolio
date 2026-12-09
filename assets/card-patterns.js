@@ -227,7 +227,8 @@
       host.dataset.lawName = noteName;
       host.dataset.lawDescription = noteText;
       host.dataset.lawColor = getComputedStyle(card).backgroundColor;
-      const update = () => {card.style.backgroundImage = !motion.matches && host.matches(':hover, :focus-within') ? animated : normal;};
+      const still = page.startsWith('case-') || page === 'about.html'; // case studies and About: patterns stay still on hover
+      const update = () => {card.style.backgroundImage = !still && !motion.matches && host.matches(':hover, :focus-within') ? animated : normal;};
       ['pointerenter','pointerleave','focusin','focusout'].forEach(event=>host.addEventListener(event,update));
       motion.addEventListener('change',update);
     });

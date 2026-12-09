@@ -1,0 +1,23 @@
+/* Case studies and About: no micro animations. Only the case study hero text keeps its entrance and hover.
+   The mascot, lightbox, section pill and resume viewer keep their own fades. */
+body :not(.cs-hero [data-reveal],.cs-hero [data-reveal] *,.sunny-fixed,.sunny-fixed *,.lightbox,.lightbox *,.cs-pill,.cs-pill *,.rv,.rv *),
+body :not(.cs-hero [data-reveal],.cs-hero [data-reveal] *,.sunny-fixed *,.lightbox *,.cs-pill *,.rv *)::before,
+body :not(.cs-hero [data-reveal],.cs-hero [data-reveal] *,.sunny-fixed *,.lightbox *,.cs-pill *,.rv *)::after{animation:none!important;transition:none!important}
+
+/* Scroll entrances outside the hero: content is simply there */
+[data-reveal]:not(.cs-hero [data-reveal]){opacity:1!important;translate:none!important}
+.flow__arrow path,.arc__path{stroke-dashoffset:0!important}
+.arc__dot{transform:none!important}
+
+/* Hover: nothing lifts, tilts, zooms or slides */
+.card:hover{transform:none!important;box-shadow:var(--shadow)!important}
+.ai__col.is--next .ai-card:hover{box-shadow:none!important;background:transparent!important}
+.figure:hover .figure__frame,.shot:hover .iphone,.reel-btn:hover,.persona:hover .persona__img img,.back-link:hover svg,.pain:hover .pain__icon .ico{transform:none!important}
+.h2__boxed:not(.cs-hero .h2__boxed):hover{transform:none!important}
+.h2__boxed.is--tilt-r:not(.cs-hero .h2__boxed):hover{transform:rotate(1.5deg)!important}
+.cs-label:hover .cs-label__ico,.persona:hover .persona__avatar{transform:rotate(-4deg)!important}
+.persona:hover .persona__art::before{rotate:0deg!important}
+.video:hover,.reflect__shot:hover{rotate:1deg!important}
+.insight:hover{background:transparent!important;padding-left:0!important;padding-right:0!important}
+.btn:hover{transform:none!important;box-shadow:var(--shadow-sm,0 .25em 0 0 rgba(0,0,0,.15))!important}
+.gl-chip{display:none!important}
