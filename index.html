@@ -159,7 +159,9 @@ main{position:relative;overflow-x:clip}
 .stacked-cards__drag-p{display:none;opacity:.5;font-weight:700}
 .stacked-cards__item.is--single{transform:rotate(3deg);transition:transform var(--anim)}
 .stacked-cards__item.is--single .stacked-cards__card{cursor:pointer}
-.stacked-cards__item.is--single:hover{transform:rotate(1deg) translateY(-.25em)}
+/* Straightens on hover and for as long as the intro video plays. is--rest: the video just ended, so
+   return to the tilted state even if the mouse is still over the card. */
+.stacked-cards__item.is--single:not(.is--rest):hover,.stacked-cards__item.is--single.is--straight{transform:rotate(1deg) translateY(-.25em)}
 /* Intro video: the play button rests bottom right and glides to the centre on hover */
 .intro-play{--s:4.5em;position:absolute;left:calc(100% - var(--s) - 1.25em);top:calc(100% - var(--s) - 1.25em);z-index:5;width:var(--s);height:var(--s);display:grid;place-items:center;border:var(--line);border-radius:50%;background:var(--light-plus);color:var(--dark);box-shadow:var(--shadow);cursor:pointer;transition:left var(--anim),top var(--anim),opacity var(--anim-fast),background var(--anim-fast)}
 .intro-play svg{width:1.9em;height:1.9em;fill:currentColor}
@@ -169,18 +171,12 @@ main{position:relative;overflow-x:clip}
 .intro-play:hover{background:var(--yellow)}
 .intro-play:focus-visible{outline:.2em solid var(--dark);outline-offset:.2em}
 @media (hover:hover){
-  .stacked-cards__card:not(.is--playing):hover .intro-play{left:calc(50% - var(--s)/2);top:calc(50% - var(--s)/2)}
-  .is--playing .intro-play:not(:focus-visible){opacity:0}
-  .stacked-cards__card.is--playing:hover .intro-play{opacity:1}
+  .stacked-cards__item:not(.is--rest) .stacked-cards__card:not(.is--playing):hover .intro-play{left:calc(50% - var(--s)/2);top:calc(50% - var(--s)/2)}
 }
-/* The 16:9 video fills the card's height and its sides are cropped. The iframe is taller than the
-   card, so YouTube's title bar, controls and black bars sit outside the visible frame. */
-.intro-video{position:absolute;top:0;left:50%;height:100%;aspect-ratio:16/9;transform:translateX(-50%) scale(1.02);z-index:2;opacity:0;pointer-events:none;transition:opacity var(--anim-fast)}
-.intro-video iframe{position:absolute;left:0;top:-10em;width:100%;height:calc(100% + 20em);border:0}
+/* No buttons over the video while it plays: click it to pause. Keyboard users still see the pause button. */
+.is--playing .intro-play:not(:focus-visible){opacity:0}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;pointer-events:none;transition:opacity var(--anim-fast)}
 .is--playing .intro-video{opacity:1}
-/* Fallback when the browser blocks autoplay: show YouTube's own player so it can be tapped */
-.is--native .intro-video{opacity:1;pointer-events:auto}
-.is--native .intro-play{display:none}
 
 /* Vertical rainbow: from the card row down to the top of the About tile */
 .rainbow-vertical__1{position:absolute;left:50%;transform:translateX(-50%);width:28.25em;z-index:1;pointer-events:none}
@@ -374,9 +370,7 @@ main{position:relative;overflow-x:clip}
 .community__grid-lines{position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;display:flex;flex-direction:column;gap:1em;opacity:.15;pointer-events:none}
 .community__grid-lines-group{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .community__grid-line{height:var(--bw);background:var(--dark)}
-.community-card{position:relative;aspect-ratio:197/217;border:var(--line);border-radius:1.5em;overflow:hidden;background:var(--light-plus);transition:transform var(--anim);transform:rotate(.001deg)}
-.community-card:hover{transform:rotate(3deg)}
-.community__col-grid > :nth-child(odd) .community-card:hover{transform:rotate(-3deg)}
+.community-card{position:relative;aspect-ratio:197/217;border:var(--line);border-radius:1.5em;overflow:hidden;background:var(--light-plus)}
 .community-tag{position:absolute;left:1em;right:1em;bottom:1em;display:flex;justify-content:center;align-items:center;background:var(--light-plus);border:var(--line);border-radius:4em;padding:.5em}
 .community-tag span{font-size:.9375em;font-weight:700;line-height:1}
 
@@ -1204,37 +1198,34 @@ const PORTRAITS = [
 $('#cardsList').innerHTML = PORTRAITS.map(([src, alt, pos]) =>
   `<div class="stacked-cards__item is--active is--single"><div class="stacked-cards__card">${img(src, alt, pos)}<button class="intro-play" type="button" aria-label="Play my intro video"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/></svg></button></div></div>`).join('');
 
-// Intro video: click the portrait to play or pause the YouTube video inside the card.
-// The portrait covers the video whenever it isn't playing, so YouTube's pause and end screens never show.
-const INTRO_VIDEO = 'https://www.youtube-nocookie.com/embed/X2lggsm4i08?autoplay=1&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+// Intro video: click the portrait to play or pause it inside the card. The file loads on the first click only.
+// The portrait comes back whenever the video is paused or finished.
+// Media is cached for a year, so give a new recording a new file name (intro-v2.mp4).
+const INTRO_VIDEO = 'assets/video/intro-v1.mp4';
 $$('#cardsList .stacked-cards__card').forEach(card => {
   const btn = card.querySelector('.intro-play');
-  let player, ready = false, started = false, playing = false, fallback;
+  const item = card.closest('.stacked-cards__item');
+  let video;
   const setPlaying = on => {
-    playing = on;
     card.classList.toggle('is--playing', on);
+    item.classList.toggle('is--straight', on);
     btn.setAttribute('aria-label', on ? 'Pause my intro video' : 'Play my intro video');
   };
-  const showNative = () => { if (!started) card.classList.add('is--native'); };
-  const attach = () => {
-    player = new YT.Player(card.querySelector('.intro-video iframe'), { events: {
-      onReady: () => { ready = true; if (!started) player.playVideo(); },
-      onStateChange: e => {
-        if (e.data === YT.PlayerState.PLAYING) { started = true; clearTimeout(fallback); card.classList.remove('is--native'); setPlaying(true); }
-        if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) setPlaying(false);
-      },
-    } });
-  };
+  item.addEventListener('mouseleave', () => item.classList.remove('is--rest'));
   card.addEventListener('click', () => {
-    if (ready) { playing ? player.pauseVideo() : player.playVideo(); return; }
-    if (card.querySelector('.intro-video')) return; // still loading
-    card.insertAdjacentHTML('beforeend', `<div class="intro-video"><iframe src="${INTRO_VIDEO}" title="Dayala's intro video" allow="autoplay; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe></div>`);
-    fallback = setTimeout(showNative, 6000);
-    window.onYouTubeIframeAPIReady = attach;
-    const api = document.createElement('script');
-    api.src = 'https://www.youtube.com/iframe_api';
-    api.onerror = showNative;
-    document.head.append(api);
+    item.classList.remove('is--rest');
+    if (!video) {
+      video = document.createElement('video');
+      video.className = 'intro-video';
+      video.playsInline = true;
+      video.src = INTRO_VIDEO;
+      video.addEventListener('playing', () => setPlaying(true));
+      video.addEventListener('pause', () => setPlaying(false));
+      video.addEventListener('ended', () => { setPlaying(false); item.classList.add('is--rest'); });
+      card.append(video);
+    }
+    if (video.paused) video.play().catch(() => setPlaying(false));
+    else video.pause();
   });
 });
 
