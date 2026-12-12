@@ -13,3 +13,6 @@ __pycache__/
 *.pyc
 *.log
 scratchpad/
+
+# Private chat history, kept in its own private repo
+handoff/

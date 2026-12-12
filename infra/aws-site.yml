@@ -99,6 +99,67 @@ Resources:
           Compress: true
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6   # Managed-CachingOptimized
           ResponseHeadersPolicyId: !Ref SecurityHeaders
+          FunctionAssociations: !If
+            - HasDomain
+            - [{ EventType: viewer-request, FunctionARN: !GetAtt ApexRedirect.FunctionMetadata.FunctionARN }]
+            - !Ref AWS::NoValue
+
+  # Sends the bare domain to www, keeping the path and query: dayala.design/about.html -> www.dayala.design/about.html
+  ApexRedirect:
+    Type: AWS::CloudFront::Function
+    Condition: HasDomain
+    Properties:
+      Name: !Sub "${AWS::StackName}-apex-to-www"
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Redirect the bare domain to www, keeping the path
+        Runtime: cloudfront-js-2.0
+      FunctionCode: !Sub |
+        function handler(event) {
+          var req = event.request;
+          var host = req.headers.host ? req.headers.host.value : '';
+          if (host !== '${DomainName}') { return req; }
+          var parts = [];
+          for (var key in req.querystring) {
+            var item = req.querystring[key];
+            var values = item.multiValue ? item.multiValue : [item];
+            values.forEach(function (v) { parts.push(v.value === '' ? key : key + '=' + v.value); });
+          }
+          var qs = parts.length ? '?' + parts.join('&') : '';
+          return {
+            statusCode: 301,
+            statusDescription: 'Moved Permanently',
+            headers: { location: { value: 'https://www.' + host + req.uri + qs } }
+          };
+        }
+
+  # DNS for the domain, so the bare domain can point straight at CloudFront (GoDaddy forwarding drops the path)
+  HostedZone:
+    Type: AWS::Route53::HostedZone
+    Condition: HasDomain
+    Properties:
+      Name: !Ref DomainName
+      HostedZoneConfig:
+        Comment: Dayala portfolio
+
+  SiteRecords:
+    Type: AWS::Route53::RecordSetGroup
+    Condition: HasDomain
+    Properties:
+      HostedZoneId: !Ref HostedZone
+      RecordSets:
+        - Name: !Ref DomainName
+          Type: A
+          AliasTarget: { DNSName: !GetAtt Distribution.DomainName, HostedZoneId: Z2FDTNDATAQYW2 }   # CloudFront's fixed zone ID
+        - Name: !Ref DomainName
+          Type: AAAA
+          AliasTarget: { DNSName: !GetAtt Distribution.DomainName, HostedZoneId: Z2FDTNDATAQYW2 }
+        - Name: !Sub "www.${DomainName}"
+          Type: A
+          AliasTarget: { DNSName: !GetAtt Distribution.DomainName, HostedZoneId: Z2FDTNDATAQYW2 }
+        - Name: !Sub "www.${DomainName}"
+          Type: AAAA
+          AliasTarget: { DNSName: !GetAtt Distribution.DomainName, HostedZoneId: Z2FDTNDATAQYW2 }
 
   SiteBucketPolicy:
     Type: AWS::S3::BucketPolicy
@@ -166,3 +227,7 @@ Outputs:
     Value: !Sub "https://${Distribution.DomainName}"
   DeployRoleArn:
     Value: !GetAtt DeployRole.Arn
+  NameServers:
+    Condition: HasDomain
+    Description: Paste these four into GoDaddy as custom nameservers
+    Value: !Join [", ", !GetAtt HostedZone.NameServers]
