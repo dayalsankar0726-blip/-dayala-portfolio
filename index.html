@@ -158,8 +158,29 @@ main{position:relative;overflow-x:clip}
 .stacked-cards__controls{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:.75em;margin-top:-1.5em}
 .stacked-cards__drag-p{display:none;opacity:.5;font-weight:700}
 .stacked-cards__item.is--single{transform:rotate(3deg);transition:transform var(--anim)}
-.stacked-cards__item.is--single .stacked-cards__card{cursor:default}
+.stacked-cards__item.is--single .stacked-cards__card{cursor:pointer}
 .stacked-cards__item.is--single:hover{transform:rotate(1deg) translateY(-.25em)}
+/* Intro video: the play button rests bottom right and glides to the centre on hover */
+.intro-play{--s:4.5em;position:absolute;left:calc(100% - var(--s) - 1.25em);top:calc(100% - var(--s) - 1.25em);z-index:5;width:var(--s);height:var(--s);display:grid;place-items:center;border:var(--line);border-radius:50%;background:var(--light-plus);color:var(--dark);box-shadow:var(--shadow);cursor:pointer;transition:left var(--anim),top var(--anim),opacity var(--anim-fast),background var(--anim-fast)}
+.intro-play svg{width:1.9em;height:1.9em;fill:currentColor}
+.intro-play .i-play{margin-left:.2em}
+.intro-play .i-pause,.is--playing .intro-play .i-play{display:none}
+.is--playing .intro-play .i-pause{display:block}
+.intro-play:hover{background:var(--yellow)}
+.intro-play:focus-visible{outline:.2em solid var(--dark);outline-offset:.2em}
+@media (hover:hover){
+  .stacked-cards__card:not(.is--playing):hover .intro-play{left:calc(50% - var(--s)/2);top:calc(50% - var(--s)/2)}
+  .is--playing .intro-play:not(:focus-visible){opacity:0}
+  .stacked-cards__card.is--playing:hover .intro-play{opacity:1}
+}
+/* The 16:9 video fills the card's height and its sides are cropped. The iframe is taller than the
+   card, so YouTube's title bar, controls and black bars sit outside the visible frame. */
+.intro-video{position:absolute;top:0;left:50%;height:100%;aspect-ratio:16/9;transform:translateX(-50%) scale(1.02);z-index:2;opacity:0;pointer-events:none;transition:opacity var(--anim-fast)}
+.intro-video iframe{position:absolute;left:0;top:-10em;width:100%;height:calc(100% + 20em);border:0}
+.is--playing .intro-video{opacity:1}
+/* Fallback when the browser blocks autoplay: show YouTube's own player so it can be tapped */
+.is--native .intro-video{opacity:1;pointer-events:auto}
+.is--native .intro-play{display:none}
 
 /* Vertical rainbow: from the card row down to the top of the About tile */
 .rainbow-vertical__1{position:absolute;left:50%;transform:translateX(-50%);width:28.25em;z-index:1;pointer-events:none}
@@ -1181,7 +1202,41 @@ const PORTRAITS = [
   ['assets/portraits/portrait-closeup-v2.webp', 'Dayala Sankaran, close-up portrait', '50% 30%'],
 ];
 $('#cardsList').innerHTML = PORTRAITS.map(([src, alt, pos]) =>
-  `<div class="stacked-cards__item is--active is--single"><div class="stacked-cards__card">${img(src, alt, pos)}</div></div>`).join('');
+  `<div class="stacked-cards__item is--active is--single"><div class="stacked-cards__card">${img(src, alt, pos)}<button class="intro-play" type="button" aria-label="Play my intro video"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z"/></svg></button></div></div>`).join('');
+
+// Intro video: click the portrait to play or pause the YouTube video inside the card.
+// The portrait covers the video whenever it isn't playing, so YouTube's pause and end screens never show.
+const INTRO_VIDEO = 'https://www.youtube-nocookie.com/embed/X2lggsm4i08?autoplay=1&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+$$('#cardsList .stacked-cards__card').forEach(card => {
+  const btn = card.querySelector('.intro-play');
+  let player, ready = false, started = false, playing = false, fallback;
+  const setPlaying = on => {
+    playing = on;
+    card.classList.toggle('is--playing', on);
+    btn.setAttribute('aria-label', on ? 'Pause my intro video' : 'Play my intro video');
+  };
+  const showNative = () => { if (!started) card.classList.add('is--native'); };
+  const attach = () => {
+    player = new YT.Player(card.querySelector('.intro-video iframe'), { events: {
+      onReady: () => { ready = true; if (!started) player.playVideo(); },
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.PLAYING) { started = true; clearTimeout(fallback); card.classList.remove('is--native'); setPlaying(true); }
+        if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) setPlaying(false);
+      },
+    } });
+  };
+  card.addEventListener('click', () => {
+    if (ready) { playing ? player.pauseVideo() : player.playVideo(); return; }
+    if (card.querySelector('.intro-video')) return; // still loading
+    card.insertAdjacentHTML('beforeend', `<div class="intro-video"><iframe src="${INTRO_VIDEO}" title="Dayala's intro video" allow="autoplay; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe></div>`);
+    fallback = setTimeout(showNative, 6000);
+    window.onYouTubeIframeAPIReady = attach;
+    const api = document.createElement('script');
+    api.src = 'https://www.youtube.com/iframe_api';
+    api.onerror = showNative;
+    document.head.append(api);
+  });
+});
 
 // Marquee: client logos only, with the size boost each one gets in the portfolio strip
 // All 14 clients, in the portfolio's order. Icon-only files (Cini Cloud, Lockout) get their name beside the icon.
