@@ -672,7 +672,6 @@ main{position:relative;overflow-x:clip}
 .st-wire u{display:block;margin-top:auto;height:1em;border-radius:1em;background:var(--orange);border:var(--line)}
 .st-a11y{display:inline-flex;align-items:center;gap:.4em;padding:.35em .75em .35em .4em;border-radius:10em;font-weight:700;font-size:.85em;white-space:nowrap}
 .st-a11y span{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--mango);border:var(--line);font-size:.8em}
-@media (max-width:767px){.ustk.is--wide{display:none}}
 .st-hire{pointer-events:auto;cursor:pointer;text-decoration:none;color:var(--dark);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
 .st-hire:hover{transform:translateY(-.15em) scale(1.06);box-shadow:0 .45em 0 rgba(0,0,0,.25)}
 .st-hire:active{transform:translateY(.1em) scale(.97);box-shadow:0 .1em 0 rgba(0,0,0,.25)}
@@ -690,7 +689,8 @@ main{position:relative;overflow-x:clip}
 .st-react svg.is--pop{animation:heart-pop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes heart-pop{40%{transform:scale(1.45)}100%{transform:scale(1)}}
 .st-react.is--max{cursor:default}
-@media (max-width:767px){.ustk-zone{font-size:.8em}}
+/* Phones: no floating stickers */
+@media (max-width:767px){.ustk-zone{display:none}#story .about__top,#story .about__bottom{height:5em}}
 
 /* No decorative grid lines (column lines behind the case studies, horizontal lines in "From Mechanical",
    dashed frames round the About/Skills panels): the pill labels stay */
@@ -1257,8 +1257,8 @@ $('#methodsList').innerHTML = `<div class="marquee-css__item">${METHODS.map(m =>
 const ABOUT_PORTRAITS = [
   ['portrait-team-info-services.jpg', '50% 30%', 'Dayala with three Info Services teammates in the office'],
   ['portrait-closeup-v2.webp', '50% 25%'], ['portrait-desk.webp', '50% 12%'],
-  ['portrait-walk.webp', '50% 25%'], ['portrait-casual.webp', '50% 25%'],
-  ['portrait-lounge.webp', '50% 30%'], ['portrait-workshop.webp', '50% 50%'],
+  ['portrait-walk.webp', '50% 25%'], ['portrait-event-white-blazer.webp', '50% 50%', 'Dayala with a fellow attendee in a white blazer at an event'],
+  ['portrait-event-brown-jacket.webp', '50% 50%', 'Dayala with a fellow attendee in a brown jacket at an event'], ['portrait-workshop.webp', '50% 50%'],
   ['portrait-office-selfie.webp', '50% 38%'],
 ];
 $$('#about .rotate-circle__list').forEach((l, k) => l.innerHTML = [0, 1, 2, 3].map(i => { const [f, pos, alt] = ABOUT_PORTRAITS[i + k * 4];
