@@ -411,26 +411,19 @@ img{display:block;max-width:100%}
   .cs-pill a{padding:.5em .8em}
 }
 
-/* ---------- Root causes: fishbone (a stacked list below 992px, where the drawing is too small to read) ---------- */
+/* ---------- Root causes: fishbone (same drawing on every size; small screens get a zoom button) ---------- */
 .fb__card{background:var(--light-plus);border:var(--line);border-radius:1.25em;box-shadow:var(--shadow);padding:2em 1.5em}
 .fb__svg{display:block;width:100%;height:auto;font-family:Quicksand,Arial,sans-serif;fill:var(--dark)}
 .fb__svg path{fill:none;stroke:var(--dark);stroke-linecap:round;stroke-linejoin:round}.fb__svg .s{stroke-width:6}.fb__svg .b{stroke-width:3.5}.fb__svg .t{stroke-width:1.75}.fb__svg .p{stroke:#23301F;stroke-width:2.5}
 .fb__svg .n{font-size:19px;font-weight:700}.fb__svg .c{font-size:16.5px;font-weight:700}.fb__svg .k{font-size:15px;font-weight:700}.fb__svg .h{font-family:"DM Sans";font-weight:700;font-size:22px;letter-spacing:-.3px}
 .fb__cap{margin-top:1.4em;font-weight:700;font-size:.9375em;opacity:.75}
-.fb__list{display:none}
+.fb__scroll{overflow-x:auto;scrollbar-width:none}
+.fb__zoom{display:none}
 @media (max-width:991px){
-  .fb__svg{display:none}.fb__list{display:block}
-  .fb__card{padding:1.25em}
-  .fb__head{background:var(--orange);border:var(--line);border-radius:1em;box-shadow:var(--shadow-sm);padding:1em;text-align:center;font-family:"DM Sans",var(--body);font-weight:700;font-size:1.15em;line-height:1.25;text-wrap:balance}
-  .fb__head span{display:block;margin-bottom:.35em;font-family:var(--body);font-size:.8em}
-  .fb__bones{position:relative;margin-left:.4em;padding:1.5em 0 .25em 1.5em;border-left:.25em solid var(--dark)}
-  .fb__bones>li{position:relative}.fb__bones>li+li{margin-top:1.4em}
-  .fb__bones>li::before{content:"";position:absolute;left:-1.5em;top:1.05em;width:1.5em;height:.18em;background:var(--dark)}
-  .fb__bones b{position:relative;display:inline-block;border:var(--line);border-radius:10em;padding:.3em .95em}
-  .fb__bones ul{margin-top:.5em;padding-left:.95em}
-  .fb__bones ul li{padding:.15em 0}
+  .fb__card{padding:1em .5em}
+  .fb__zoom{display:flex;width:max-content;margin:1em auto .25em}
+  .fb__card.is--zoomed .fb__svg{width:920px}
 }
-@media (min-width:768px) and (max-width:991px){.fb__bones{display:grid;grid-template-columns:1fr 1fr;gap:1.4em 1em}.fb__bones>li+li{margin-top:0}.fb__bones>li:nth-child(even)::before{display:none}}
 
 /* ---------- Staff dashboard page: browser frames instead of phones ---------- */
 .cs-pill a.is--active{background:var(--mango)}
@@ -684,13 +677,12 @@ img{display:block;max-width:100%}
   <section class="cs-section" id="causes" style="padding-top:0"><div class="container"><div class="cs-head" data-reveal>
 <span class="cs-label"><span class="cs-label__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13M7 6l4 6-4 6M12 6l4 6-4 6"/><circle class="a" cx="18.5" cy="12" r="3"/></svg></span>Root causes</span>
 <h2 class="h2">Why orders were slow <span class="h2__boxed">and error-prone.</span></h2><p>What I heard from staff and saw in the work, grouped by cause.</p></div><div class="fb__card" data-reveal>
-        <svg class="fb__svg" viewBox="0 34 1312 592" role="img" aria-label="Fishbone diagram. Problem: orders are slow and error-prone from inbox to shipped box. Causes: Order intake: email, fax and website, every format is different, each one read by hand. Process: every line typed by hand, about 900 orders took 60+ hours at last Christmas peak. Addresses: one order, many destinations, split by memory and spreadsheet. Shipping rules: 50 lb limit per package, rules checked by hand, errors found late. Visibility: no single live view, status known by asking, stuck orders stay hidden. Peak season: Christmas rush, multiplies every cause."><path d="M52 330H1000" class="s"/><path d="M988 317L1006 330L988 343" class="s"/>
+        <div class="fb__scroll"><svg class="fb__svg" viewBox="0 34 1312 592" role="img" aria-label="Fishbone diagram. Problem: orders are slow and error-prone from inbox to shipped box. Causes: Order intake: email, fax and website, every format is different, each one read by hand. Process: every line typed by hand, about 900 orders took 60+ hours at last Christmas peak. Addresses: one order, many destinations, split by memory and spreadsheet. Shipping rules: 50 lb limit per package, rules checked by hand, errors found late. Visibility: no single live view, status known by asking, stuck orders stay hidden. Peak season: Christmas rush, multiplies every cause."><path d="M52 330H1000" class="s"/><path d="M988 317L1006 330L988 343" class="s"/>
 <path d="M52 330L22 296M52 330L22 364" class="s"/><path d="M250 90L375 330" class="b"/><rect x="159.0" y="48" width="182.0" height="42" rx="21" fill="rgba(0,0,0,.15)" transform="translate(0 4)"/><rect x="159.0" y="48" width="182.0" height="42" rx="21" fill="#A7C7E7" class="p"/><text x="250" y="76" text-anchor="middle" class="n">Order intake</text><path d="M70.5 142.79999999999998H277.5" class="t"/><text x="262.5" y="133.79999999999998" text-anchor="end" class="c">Email, fax and website</text><path d="M78.75 207.6H311.25" class="t"/><text x="296.25" y="198.6" text-anchor="end" class="c">Every format is different</text><path d="M146.5 272.4H345.0" class="t"/><text x="330.0" y="263.4" text-anchor="end" class="c">Each one read by hand</text><path d="M565 90L690 330" class="b"/><rect x="502.75" y="48" width="124.5" height="42" rx="21" fill="rgba(0,0,0,.15)" transform="translate(0 4)"/><rect x="502.75" y="48" width="124.5" height="42" rx="21" fill="#F2C14E" class="p"/><text x="565" y="76" text-anchor="middle" class="n">Process</text><path d="M378.5 162.0H602.5" class="t"/><text x="587.5" y="153.0" text-anchor="end" class="c">Every line typed by hand</text><path d="M355.5 253.2H650.0" class="t"/><text x="624.0" y="224.2" text-anchor="end" class="c">About 900 orders took 60+ hours</text><text x="635.0" y="244.2" text-anchor="end" class="c">at last Christmas peak</text><path d="M865 90L990 330" class="b"/><rect x="791.25" y="48" width="147.5" height="42" rx="21" fill="rgba(0,0,0,.15)" transform="translate(0 4)"/><rect x="791.25" y="48" width="147.5" height="42" rx="21" fill="#CFE3C4" class="p"/><text x="865" y="76" text-anchor="middle" class="n">Addresses</text><path d="M644.5 162.0H902.5" class="t"/><text x="887.5" y="153.0" text-anchor="end" class="c">One order, many destinations</text><path d="M791.5 253.2H950.0" class="t"/><text x="924.0" y="224.2" text-anchor="end" class="c">Split by memory</text><text x="935.0" y="244.2" text-anchor="end" class="c">and spreadsheet</text><path d="M250 570L375 330" class="b"/><rect x="147.5" y="570" width="205.0" height="42" rx="21" fill="rgba(0,0,0,.15)" transform="translate(0 4)"/><rect x="147.5" y="570" width="205.0" height="42" rx="21" fill="#CFE3C4" class="p"/><text x="250" y="598" text-anchor="middle" class="n">Shipping rules</text><path d="M62.0 517.2H277.5" class="t"/><text x="262.5" y="508.20000000000005" text-anchor="end" class="c">50 lb limit per package</text><path d="M112.75 452.4H311.25" class="t"/><text x="296.25" y="443.4" text-anchor="end" class="c">Rules checked by hand</text><path d="M180.5 387.6H345.0" class="t"/><text x="330.0" y="378.6" text-anchor="end" class="c">Errors found late</text><path d="M565 570L690 330" class="b"/><rect x="485.5" y="570" width="159.0" height="42" rx="21" fill="rgba(0,0,0,.15)" transform="translate(0 4)"/><rect x="485.5" y="570" width="159.0" height="42" rx="21" fill="#A7C7E7" class="p"/><text x="565" y="598" text-anchor="middle" class="n">Visibility</text><path d="M411.0 517.2H592.5" class="t"/><text x="577.5" y="508.20000000000005" text-anchor="end" class="c">No single live view</text><path d="M419.25 452.4H626.25" class="t"/><text x="611.25" y="443.4" text-anchor="end" class="c">Status known by asking</text><path d="M436.0 387.6H660.0" class="t"/><text x="645.0" y="378.6" text-anchor="end" class="c">Stuck orders stay hidden</text><path d="M865 570L990 330" class="b"/><rect x="779.75" y="570" width="170.5" height="42" rx="21" fill="rgba(0,0,0,.15)" transform="translate(0 4)"/><rect x="779.75" y="570" width="170.5" height="42" rx="21" fill="#A7C7E7" class="p"/><text x="865" y="598" text-anchor="middle" class="n">Peak season</text><path d="M763.5 498.0H902.5" class="t"/><text x="887.5" y="489.0" text-anchor="end" class="c">Christmas rush</text><path d="M743.0 406.8H950.0" class="t"/><text x="935.0" y="397.8" text-anchor="end" class="c">Multiplies every cause</text>
 <rect x="1014" y="234" width="278" height="192" rx="20" fill="rgba(0,0,0,.15)" transform="translate(0 8)"/><rect x="1014" y="234" width="278" height="192" rx="20" fill="#E8836B" class="p"/>
 <text x="1153" y="278" text-anchor="middle" class="k">The problem</text>
-<text x="1153" y="316" text-anchor="middle" class="h">Orders are slow</text><text x="1153" y="347" text-anchor="middle" class="h">and error-prone from</text><text x="1153" y="378" text-anchor="middle" class="h">inbox to shipped box</text></svg>
-        <div class="fb__list"><p class="fb__head"><span>The problem</span>Orders are slow and error-prone from inbox to shipped box</p>
-        <ul class="fb__bones"><li><b style="background:#A7C7E7">Order intake</b><ul><li>Email, fax and website</li><li>Every format is different</li><li>Each one read by hand</li></ul></li><li><b style="background:#F2C14E">Process</b><ul><li>Every line typed by hand</li><li>About 900 orders took 60+ hours at last Christmas peak</li></ul></li><li><b style="background:#CFE3C4">Addresses</b><ul><li>One order, many destinations</li><li>Split by memory and spreadsheet</li></ul></li><li><b style="background:#CFE3C4">Shipping rules</b><ul><li>50 lb limit per package</li><li>Rules checked by hand</li><li>Errors found late</li></ul></li><li><b style="background:#A7C7E7">Visibility</b><ul><li>No single live view</li><li>Status known by asking</li><li>Stuck orders stay hidden</li></ul></li><li><b style="background:#A7C7E7">Peak season</b><ul><li>Christmas rush</li><li>Multiplies every cause</li></ul></li></ul></div>
+<text x="1153" y="316" text-anchor="middle" class="h">Orders are slow</text><text x="1153" y="347" text-anchor="middle" class="h">and error-prone from</text><text x="1153" y="378" text-anchor="middle" class="h">inbox to shipped box</text></svg></div>
+        <button class="btn fb__zoom" type="button" aria-pressed="false">Zoom in</button>
       </div>
 <p class="fb__cap">Root causes, summarised after discovery.</p></div></section>
 
@@ -1147,6 +1139,13 @@ document.addEventListener('click', e => {
   if (lb.classList.contains('is--open') && (e.target === lb || e.target.closest('.lightbox__close'))) closeLb();
 });
 addEventListener('keydown', e => e.key === 'Escape' && closeLb());
+
+// ---------- Fishbone: zoom on small screens, then swipe sideways ----------
+$('.fb__zoom').addEventListener('click', e => {
+  const on = $('.fb__card').classList.toggle('is--zoomed');
+  e.target.textContent = on ? 'Zoom out' : 'Zoom in'; e.target.setAttribute('aria-pressed', on);
+  $('.fb__scroll').scrollLeft = 0;
+});
 
 // Pause looping CSS animations in sections that are off screen
 if ('IntersectionObserver' in window) {
